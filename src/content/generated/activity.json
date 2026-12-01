@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-11-24",
+  "asOf": "2026-12-02",
   "github": {
-    "stars": 10418,
-    "forks": 1039,
+    "stars": 10830,
+    "forks": 1082,
     "originals": 40,
-    "publicRepos": 129,
-    "forkedRepos": 89,
-    "followers": 288,
+    "publicRepos": 128,
+    "forkedRepos": 88,
+    "followers": 310,
     "following": 8,
     "repositories": {
       "301": {
@@ -22,7 +22,7 @@
         "forks": 0
       },
       "agentrouter-auto-signin": {
-        "stars": 67,
+        "stars": 73,
         "forks": 5
       },
       "ai-answer-assistant": {
@@ -114,8 +114,8 @@
         "forks": 0
       },
       "computer-repair-skill": {
-        "stars": 677,
-        "forks": 70
+        "stars": 715,
+        "forks": 72
       },
       "cookhero": {
         "stars": 0,
@@ -190,8 +190,8 @@
         "forks": 0
       },
       "gpt-image-studio": {
-        "stars": 64,
-        "forks": 10
+        "stars": 66,
+        "forks": 11
       },
       "gpt-wordbook": {
         "stars": 1,
@@ -239,7 +239,7 @@
       },
       "kail_location": {
         "stars": 0,
-        "forks": 0
+        "forks": 1
       },
       "khazix-skills": {
         "stars": 1,
@@ -254,7 +254,7 @@
         "forks": 0
       },
       "lofi-radio-web": {
-        "stars": 101,
+        "stars": 100,
         "forks": 25
       },
       "meowscope": {
@@ -268,10 +268,6 @@
       "movecar": {
         "stars": 0,
         "forks": 1
-      },
-      "mtranserver": {
-        "stars": 0,
-        "forks": 0
       },
       "music-geshizhuanhuan": {
         "stars": 0,
@@ -450,8 +446,8 @@
         "forks": 0
       },
       "video_vip": {
-        "stars": 6887,
-        "forks": 696
+        "stars": 7087,
+        "forks": 732
       },
       "vtuber-chisa-lin": {
         "stars": 0,
@@ -474,8 +470,8 @@
         "forks": 0
       },
       "workbuddy-auto-signin": {
-        "stars": 2653,
-        "forks": 231
+        "stars": 2822,
+        "forks": 236
       },
       "workbuddy-cloud-signin": {
         "stars": 2,
