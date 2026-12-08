@@ -1,12 +1,12 @@
 {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-08",
   "github": {
-    "stars": 10830,
-    "forks": 1082,
-    "originals": 40,
-    "publicRepos": 128,
-    "forkedRepos": 88,
-    "followers": 310,
+    "stars": 11199,
+    "forks": 1124,
+    "originals": 41,
+    "publicRepos": 127,
+    "forkedRepos": 86,
+    "followers": 322,
     "following": 8,
     "repositories": {
       "301": {
@@ -22,7 +22,7 @@
         "forks": 0
       },
       "agentrouter-auto-signin": {
-        "stars": 73,
+        "stars": 75,
         "forks": 5
       },
       "ai-answer-assistant": {
@@ -114,10 +114,14 @@
         "forks": 0
       },
       "computer-repair-skill": {
-        "stars": 715,
-        "forks": 72
+        "stars": 729,
+        "forks": 74
       },
       "cookhero": {
+        "stars": 0,
+        "forks": 0
+      },
+      "couplr-atlas-launch": {
         "stars": 0,
         "forks": 0
       },
@@ -157,10 +161,6 @@
         "stars": 1,
         "forks": 0
       },
-      "easyread": {
-        "stars": 0,
-        "forks": 0
-      },
       "ex-skill": {
         "stars": 0,
         "forks": 0
@@ -190,7 +190,7 @@
         "forks": 0
       },
       "gpt-image-studio": {
-        "stars": 66,
+        "stars": 67,
         "forks": 11
       },
       "gpt-wordbook": {
@@ -254,16 +254,12 @@
         "forks": 0
       },
       "lofi-radio-web": {
-        "stars": 100,
+        "stars": 103,
         "forks": 25
       },
       "meowscope": {
         "stars": 1,
         "forks": 0
-      },
-      "metapi": {
-        "stars": 1,
-        "forks": 1
       },
       "movecar": {
         "stars": 0,
@@ -446,8 +442,8 @@
         "forks": 0
       },
       "video_vip": {
-        "stars": 7087,
-        "forks": 732
+        "stars": 7276,
+        "forks": 752
       },
       "vtuber-chisa-lin": {
         "stars": 0,
@@ -470,11 +466,11 @@
         "forks": 0
       },
       "workbuddy-auto-signin": {
-        "stars": 2822,
-        "forks": 236
+        "stars": 2981,
+        "forks": 256
       },
       "workbuddy-cloud-signin": {
-        "stars": 2,
+        "stars": 3,
         "forks": 0
       },
       "workbuddy-proxy-skill": {
@@ -494,7 +490,7 @@
         "forks": 0
       },
       "xianyu-ecommerce-pack": {
-        "stars": 3,
+        "stars": 4,
         "forks": 0
       },
       "xianyu-super-butler": {
