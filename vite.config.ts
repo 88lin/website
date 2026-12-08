@@ -6,6 +6,8 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: './',
   plugins: [react()],
+  // 冷启动把入口与延迟加载的动效放进同一轮预构建，避免页面打开后重建 React 依赖图。
+  optimizeDeps: { include: ['react-dom/client', 'gsap', 'gsap/ScrollTrigger', 'lenis'] },
   build: {
     target: 'es2020',
     assetsInlineLimit: 2048,
