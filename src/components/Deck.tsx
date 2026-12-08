@@ -5,7 +5,7 @@
  * 拖 / 箭头 / 圆点 / 方向键四种输入都能翻。
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import { cases } from '../content/cases'
 import { DECK_MIN_STARS, projects } from '../content/site'
 import { Link } from '../router'
@@ -21,15 +21,13 @@ const STATE: Record<string, string> = {
   archived: '已归档',
 }
 
-const deckItems = projects
-  .filter((p) => p.stars >= DECK_MIN_STARS)
-  .slice()
-  .sort((a, b) => b.stars - a.stars)
+const deckItems = projects.filter((p) => p.stars >= DECK_MIN_STARS)
 
 const caseBySlugRepo = new Map(cases.map((c) => [c.repo, c.slug]))
 
 export function Deck() {
   const n = deckItems.length
+  const deckId = useId()
   const [index, setIndex] = useState(0)
   const [drag, setDrag] = useState(0)
   const [dragging, setDragging] = useState(false)
@@ -40,6 +38,30 @@ export function Deck() {
   const tilt = useTilt<HTMLDivElement>()
 
   const go = useCallback((d: number) => setIndex((i) => (i + d + n) % n), [n])
+
+  const onDotKey = (e: React.KeyboardEvent<HTMLSpanElement>) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return
+    let next: number
+    switch (e.key) {
+      case 'ArrowLeft':
+        next = (index - 1 + n) % n
+        break
+      case 'ArrowRight':
+        next = (index + 1) % n
+        break
+      case 'Home':
+        next = 0
+        break
+      case 'End':
+        next = n - 1
+        break
+      default:
+        return
+    }
+    e.preventDefault()
+    setIndex(next)
+    e.currentTarget.querySelectorAll('button')[next]?.focus()
+  }
 
   const onDown = (e: React.PointerEvent) => {
     if (e.button !== 0 || !e.isPrimary || pointer.current !== null) return // 只跟踪一个主指针
@@ -132,11 +154,14 @@ export function Deck() {
           const slot = (i - index + n) % n
           const front = slot === 0
           return (
-            <article
+            <div
               className="dcard"
               key={p.slug}
               data-slot={slot}
               data-t={p.tint}
+              id={`${deckId}-panel-${i}`}
+              role="tabpanel"
+              aria-labelledby={`${deckId}-tab-${i}`}
               aria-hidden={!front}
               style={
                 {
@@ -221,7 +246,7 @@ export function Deck() {
                     </a>
                   )
                 })()}
-            </article>
+            </div>
           )
         })}
       </div>
@@ -230,14 +255,17 @@ export function Deck() {
         <button type="button" className="deck__arrow" onClick={() => go(-1)} aria-label="上一个项目">
           ←
         </button>
-        <span className="deck__dots" role="tablist" aria-label="选择项目">
+        <span className="deck__dots" role="tablist" aria-label="选择项目" onKeyDown={onDotKey}>
           {deckItems.map((p, i) => (
             <button
               type="button"
               key={p.slug}
               role="tab"
+              id={`${deckId}-tab-${i}`}
+              aria-controls={`${deckId}-panel-${i}`}
               aria-selected={i === index}
               aria-label={p.name}
+              tabIndex={i === index ? 0 : -1}
               data-on={i === index ? '1' : undefined}
               onClick={() => setIndex(i)}
             />

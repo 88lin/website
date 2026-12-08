@@ -75,9 +75,10 @@ export function CasePage({ slug }: { slug: string }) {
           <h1 className="cpage__claim" data-stagger>
             {c.claim}
           </h1>
-          <p className="cpage__spec" data-stagger>
-            {c.year} · {c.role} · {c.stackLine}
-          </p>
+          <div className="cpage__spec" data-stagger>
+            <span>{c.year} · {c.role}</span>
+            <span className="case__stack">{c.stackLine}</span>
+          </div>
           <p className="cpage__summary" data-stagger>{c.summary}</p>
           <p className="cpage__byline" data-stagger>
             作者：{profileLabel} · <a href={c.repo} target="_blank" rel="noreferrer">查看 {c.name} 源码 ↗</a>

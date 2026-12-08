@@ -10,7 +10,7 @@ import siteUrl from '../src/content/site-url.json' with { type: 'json' }
 const root = fileURLToPath(new URL('../', import.meta.url))
 // 与当前内容源核对，避免测试抄写另一份品牌、所在地和渠道列表。
 const sourceServer = await createServer({
-  root, logLevel: 'error', server: { middlewareMode: true, hmr: false },
+  root, logLevel: 'error', optimizeDeps: { noDiscovery: true }, server: { middlewareMode: true, hmr: false },
 })
 let source
 let caseSource
@@ -48,6 +48,8 @@ const inspectHead = () => ({
   image: document.querySelector('meta[property="og:image"]')?.content,
   schema: JSON.parse(document.querySelector('script[type="application/ld+json"]')?.textContent || 'null'),
 })
+const shellAssetUrls = (page) => page.locator('head link:is([rel="icon"], [rel="apple-touch-icon"], [rel="manifest"])')
+  .evaluateAll((links) => links.map((link) => link.href))
 
 try {
   // 中文数量是编辑文案；服务与案例均用同一策略，列表变化时要求同步改文案。
@@ -294,11 +296,18 @@ try {
       check(fallbackErrors.length === 0, `SPA fallback 与前进后退无水合/运行时错误 ${fallbackErrors.join('; ')}`)
       // 有 JS 的子路径导航也必须正确，避免仅靠禁用 JS 的回归掩盖路由错误。
       await tab.goto(baseUrl + 'index.html')
+      await tab.waitForFunction(() => document.documentElement.dataset.booted === '1')
+      const assets = await shellAssetUrls(tab)
+      check(assets.length > 0 && assets.every((href) => href.startsWith(baseUrl)), '图标与 manifest 使用当前部署目录')
+      const navigationStart = await tab.evaluate(() => performance.timeOrigin)
       await tab.locator('.case__say a').first().click()
       await tab.waitForFunction(() => document.querySelector('.cpage__claim'))
       check(tab.url().startsWith(baseUrl + 'case/'), '有 JS 的案例链接保留部署目录')
+      equal(await tab.evaluate(() => performance.timeOrigin), navigationStart, '案例由客户端切换')
+      equal(await shellAssetUrls(tab), assets, '客户端切换案例后图标与 manifest 地址稳定')
       await tab.locator('.cpage__back a').click()
       check(tab.url() === baseUrl, '有 JS 的案例返回链接保留部署目录')
+      equal(await shellAssetUrls(tab), assets, '返回首页后图标与 manifest 地址稳定')
       for (const entry of ['case/%72epair/', 'case/repair/index.html', 'case/repair/?from=test#main']) {
         await tab.goto(baseUrl + entry, { waitUntil: 'networkidle' })
         const head = await tab.evaluate(inspectHead)

@@ -101,6 +101,18 @@
   color: var(--fg-faint);
 }
 
+.cpage__spec {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  color: var(--fg-dim);
+}
+
+.cpage__spec .case__stack {
+  margin-top: 0;
+}
+
 .cpage__summary {
   max-width: 46em;
   margin-top: 20px;

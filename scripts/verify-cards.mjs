@@ -58,6 +58,24 @@ async function dragDeck(page, dx = -180) {
 }
 
 try {
+  await check('叠卡 · 圆点命中区与键盘焦点', async page => {
+    const tabs = page.getByRole('tablist', { name: '选择项目' }).getByRole('tab')
+    const sizes = await tabs.evaluateAll(elements => elements.map(el => ({ width: el.offsetWidth, height: el.offsetHeight })))
+    assert.ok(sizes.length > 1 && sizes.every(({ width, height }) => width >= 15 && height >= 24))
+    const last = sizes.length - 1
+    await tabs.first().focus()
+    for (const [key, index] of [['ArrowLeft', last], ['ArrowRight', 0], ['End', last], ['Home', 0]]) {
+      await page.keyboard.press(key)
+      const tab = tabs.nth(index)
+      assert.equal(await tab.evaluate(el => document.activeElement === el), true, `${key} 将焦点移到当前项目`)
+      assert.equal(await tab.getAttribute('aria-selected'), 'true')
+      assert.equal(await tab.getAttribute('tabindex'), '0')
+      assert.equal(await page.locator('.deck__dots button[tabindex="0"]').count(), 1)
+      const panel = page.getByRole('tabpanel')
+      assert.equal(await panel.count(), 1)
+      assert.equal(await panel.getAttribute('id'), await tab.getAttribute('aria-controls'))
+    }
+  })
   for (const width of [1440, 390]) {
     await check(`${width}px · 每张卡双向拖动时露出真实内容，循环与圆点一致`, async page => {
       const dots = page.locator('.deck__dots button')

@@ -369,7 +369,7 @@ export type Project = {
 
 export const worksIntro = {
   headline: '做过的东西',
-  body: '持续更新的开源作品，横着滑。每张卡写清它解决什么、用什么做的、现在什么状态，点卡里的按钮可以直接打开或看源码。star 与 fork 来自 GitHub API，更新日期见页脚。',
+  body: '持续更新的公开作品，横着滑。每张卡写清它解决什么、用什么做的、现在什么状态，点卡里的按钮可以直接打开或看源码。star 与 fork 来自 GitHub API，更新日期见页脚。',
 }
 
 /* 首屏叠卡的门槛：star 少于这个数的不进叠卡。 */
@@ -397,9 +397,10 @@ const projectContent: Omit<Project, 'stars' | 'forks'>[] = [
     year: '2026',
     kind: '自动化工具',
     blurb:
-      '把每日签到、成长任务、盲盒、连登兑换与断登补签全接管掉。零依赖纯 Python，Windows / macOS 定时任务，配置可以直接交给 AI 一句话生成，之后静默跑着不花 token。',
+      '用零依赖 Python 自动处理 WorkBuddy 签到和成长任务，支持多账号轮转、错过后补跑与可选签到通知。也能为符合条件的 Qoder 账号定时领积分。官网有分平台的安装、排错与更新说明。',
     stack: ['Python', '零依赖', '定时任务', 'MIT'],
     state: 'maintained',
+    live: 'https://88lin.github.io/workbuddy-auto-signin/',
     repo: 'https://github.com/88lin/workbuddy-auto-signin',
     tint: 'blue',
   },
@@ -424,7 +425,7 @@ const projectContent: Omit<Project, 'stars' | 'forks'>[] = [
     year: '2026',
     kind: '创意前端',
     blurb:
-      'macOS 灵动岛式播放器可拖到任意位置，21 个精选电台，打开即听，不用注册也不用下载。五个单键快捷键、专注计时、睡眠定时 15 分钟到 8 小时，支持 PWA 安装。',
+      'macOS 灵动岛式播放器可拖到任意位置，21 个精选电台，打开即听，不用注册也不用下载。五个单键快捷键、专注计时、可自定义 1 至 480 分钟的睡眠定时，支持 PWA 安装。',
     stack: ['Next.js 16', 'React', 'TypeScript', 'PWA'],
     state: 'live',
     live: 'https://lofi.88lin.eu.org',
@@ -465,7 +466,7 @@ const projectContent: Omit<Project, 'stars' | 'forks'>[] = [
     year: '2026',
     kind: '检索工程',
     blurb:
-      '给书签建四条索引（字面、内容、意图、上下文），RRF 融合之后逐维实测，赢的留、输的关。负面结果写进 README，不藏。本地单文件 SQLite，1,524 个测试。',
+      '给书签建四条索引（字面、内容、意图、上下文），RRF 融合之后逐维实测。本地单文件 SQLite。v2.3.0 支持从收藏页批量生成摘要，Windows 安装包附带读取动态网页的后台浏览器。',
     stack: ['Python', 'SQLite FTS5', 'RRF', 'Local-first'],
     state: 'live',
     live: 'https://88lin.github.io/facetmark/',
@@ -506,10 +507,10 @@ const projectContent: Omit<Project, 'stars' | 'forks'>[] = [
     year: '2026',
     kind: 'Agent 工程',
     blurb:
-      '把文章交给 AI，排成可直接复制到公众号编辑器的 HTML。14 套精选主题加一个主题生成器，支持图片、GIF 与代码块，自动整理章节和重点，带排版检查与复制预览。',
-    stack: ['Agent Skill', 'HTML', 'Python', 'AGPL-3.0'],
+      '把文章交给 AI，排成可直接复制到公众号编辑器的 HTML。18 套精选主题加一个主题生成器，支持图片、GIF 与代码块，自动整理章节和重点，带排版检查与复制预览。',
+    stack: ['Agent Skill', 'HTML', 'Python', '个人非商业使用'],
     state: 'live',
-    live: 'https://go.88lin.eu.org/gzh-skill-kit/docs/gallery/',
+    live: 'https://88lin.github.io/gzh-skill-kit/docs/gallery/',
     repo: 'https://github.com/88lin/gzh-skill-kit',
     tint: 'rose',
   },
@@ -569,10 +570,12 @@ const projectContent: Omit<Project, 'stars' | 'forks'>[] = [
   },
 ]
 
-export const projects: Project[] = projectContent.map((project) => ({
-  ...project,
-  ...repositoryStats(project.slug),
-}))
+export const projects: Project[] = projectContent
+  .map((project) => ({
+    ...project,
+    ...repositoryStats(project.slug),
+  }))
+  .sort((a, b) => b.stars - a.stars)
 
 /* ---------------------------------------------------------------- 写作 */
 

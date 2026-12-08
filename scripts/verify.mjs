@@ -169,12 +169,15 @@ for (const [file, html] of htmls) {
 }
 const projectCards = [...home.matchAll(/<article\b[^>]*class="wcard"[\s\S]*?<\/article>/g)]
 ok(projectCards.length > 0, '作品卡片已预渲染')
+const projectStars = []
 for (const card of projectCards) {
   const name = card[0].match(/https:\/\/github\.com\/88lin\/([\w.-]+)/)?.[1]
   const stats = activity.github.repositories[name]
   ok(Boolean(stats) && (!stats.stars || new RegExp(`<b>${escape(stats.stars.toLocaleString('en-US'))}<\\/b>\\s*Star`).test(card[0])), `作品 ${name} Star 匹配快照`)
   ok(Boolean(stats) && (!stats.forks || new RegExp(`<b>${stats.forks}<\\/b>\\s*Fork`).test(card[0])), `作品 ${name} Fork 匹配快照`)
+  projectStars.push(stats?.stars ?? 0)
 }
+ok(projectStars.every((stars, index) => index === 0 || stars <= projectStars[index - 1]), '作品卡片按 Star 降序')
 for (const post of activity.blog.latest) {
   ok(home.includes(post.href) && home.includes(post.date), `博客最近更新 ${post.date} · ${post.href}`)
 }

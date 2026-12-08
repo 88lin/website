@@ -14,7 +14,7 @@ const SITE = siteUrl.url
 /* A 组语义色，与 src/styles/palettes.css 一致 */
 const PAPER = '#fdfcf8'
 const INK = '#1a1a2e'
-const BRAND = '#2b7fd8'
+const BRAND_SURFACE = '#2674c5'
 const HIGHLIGHT = '#f4d758'
 const DIM = '#4a4a5a'
 
@@ -57,7 +57,7 @@ await writeFile(
     margin:.6rem 0 1.25rem;font-weight:700}
   mark{background:${HIGHLIGHT};color:${INK};padding:0 .12em;border-radius:5px}
   p{color:${DIM};max-width:34em;margin:0 0 2.25rem}
-  a{display:inline-flex;align-items:center;gap:.55rem;background:${BRAND};color:#fff;
+  a{display:inline-flex;align-items:center;gap:.55rem;background:${BRAND_SURFACE};color:#fff;
     padding:.9rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.9375rem;
     box-shadow:0 2px 8px rgba(43,127,216,.26),0 10px 24px rgba(43,127,216,.18)}
   a:hover{background:#1e5ba8}

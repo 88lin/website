@@ -108,7 +108,7 @@ export const cases: CaseStudy[] = [
     stackLine: 'Python 标准库 · 零依赖 · 单文件 · MIT',
     summary:
       `腾讯的 AI 工作台 WorkBuddy 每天有一串要手点的入口：签到、领旅行礼物、派 Buddy 出门、领任务、领任务奖、连登兑换、开盲盒。每一下都只要一秒，但它们散在不同页面，漏一天就断签。这个脚本把它们全接管了：纯 Python 标准库、单文件、零依赖，只读你本机已有的登录态，仓库里一个密钥都没有。${repositoryStars('workbuddy-auto-signin')} star。`,
-    seoDescription: '用纯 Python 标准库完成 WorkBuddy 签到与奖励领取，读取本机登录态并在执行前检查状态；对比 AI 自动化与系统定时的成本和可靠性。',
+    seoDescription: '用纯 Python 标准库完成 WorkBuddy 签到与奖励领取，支持本机定时和多账号轮转。案例记录并发补签的处理，以及 Windows 上的 CodeBuddy CLI 与 Qoder 支持。',
     sections: [
       {
         label: '背景',
@@ -116,11 +116,11 @@ export const cases: CaseStudy[] = [
       },
       {
         label: '卡在哪',
-        body: '三件事，没有一件在「怎么点那个按钮」上。一是鉴权：官方没有开放接口，签到那条是从桌面端逆向出来的，而登录凭据在用户自己的机器上，三个操作系统的存放位置各不相同；把任何 token 写进仓库都是绝对不行的。二是幂等：定时任务一定会重跑，重复领取要么报错要么白白消耗当日名额，脚本必须先查状态再决定动不动手。三是定时到底挂在谁身上：挂在 AI 自动化上跨平台但每跑一次就烧一次模型调用，挂在系统定时器上零成本却只有 Windows 与 macOS 有现成方案。',
+        body: '三件事，没有一件在「怎么点那个按钮」上。登录凭据留在用户自己的机器上，三个操作系统的存放位置各不相同。定时签到和补签可能在开机时同时触发，要确认前一轮的领取结果，避免重复提交。交给 AI 定时每次会调用模型，交给系统定时则要按平台配置。',
       },
       {
         label: '怎么解',
-        body: '鉴权只走一条路：读本机凭据。脚本自动探测 Windows / macOS / Linux 三套凭据文件的位置（Linux 没有桌面端，改读 CodeBuddy CLI 那份），仓库里零密钥，所以它可以公开分享而不牵连任何人的账号。每个动作都先查状态、未完成才执行，重复运行不会多领。定时给两条路并把代价摆在明面上：AI 自动化跨平台，但每次消耗一次模型调用；系统级静默（Windows 任务计划程序 / macOS launchd）零 token、零聊天记录，还能设成「关机错过后下次启动补跑」。整个脚本是纯标准库单文件，任意 Python 3 拿来就跑，不用 pip install —— 这类小工具真正的摩擦从来不是功能，是装不上。',
+        body: '脚本读取本机登录态，Windows 和 macOS 有定时安装脚本，Linux 可以用 cron。签到和补签依次执行，收到「处理中」会回查，避免把已到账的积分记成失败。v1.8.8 新增 Windows 上的 CodeBuddy CLI 登录支持，Qoder 状态会显示活动名称和是否符合自动领取条件。多账号轮转、Server酱通知和 Qoder 国际版定时领取也已上线，各版改动可在官网查看。',
       },
     ],
     tradeoffs: [
@@ -145,6 +145,8 @@ export const cases: CaseStudy[] = [
       { value: '3 覆盖操作系统', from: 'README 前置条件与特性表：自动探测 Windows / macOS / Linux 凭据文件' },
       { value: '双定时模式 · 零 token', from: 'README 模式对比表：模式 B 系统级静默，Token 消耗一栏为「零」' },
     ],
+    link: 'https://88lin.github.io/workbuddy-auto-signin/',
+    linkLabel: '项目官网',
     repo: 'https://github.com/88lin/workbuddy-auto-signin',
   },
   {
@@ -211,7 +213,7 @@ export const cases: CaseStudy[] = [
     role: '独立设计与开发',
     stackLine: 'Next.js 16 · TypeScript · PWA · MIT',
     summary:
-      'Lofi 低保真音乐常被用来做专注时的背景音。这个站把它做成打开即听：21 个精选电台，macOS 灵动岛式播放器可以拖到屏幕任意位置，五个单键快捷键，专注计时只在播放时累计，睡眠定时从 15 分钟到 8 小时。没有账号，没有推荐流。',
+      'Lofi 低保真音乐常被用来做专注时的背景音。这个站把它做成打开即听：21 个精选电台，macOS 灵动岛式播放器可以拖到屏幕任意位置，五个单键快捷键，专注计时只在播放时累计，睡眠定时可自定义 1 至 480 分钟。没有账号，没有推荐流。',
     seoDescription: '为专注场景制作无需注册的网页电台，提供可拖动播放器、键盘操作和本地计时。案例介绍外部音源故障回退，以及简洁体验与功能扩展之间的取舍。',
     sections: [
       {
@@ -316,7 +318,7 @@ export const cases: CaseStudy[] = [
     stackLine: 'Python · SQLite FTS5 · RRF · Local-first',
     summary:
       '书签搜索只匹配标题，但你记得的是「为什么存」。我给每条书签建四条索引（字面、内容、意图、上下文），用 RRF 融合，然后逐维跑对照实验：融合组输给了最简配置 5.4 个百分点，于是输掉的维度默认关闭，负面结果写进 README。',
-    seoDescription: '为本地书签建立多路索引并用 RRF 融合，通过对照实验选择默认配置。案例公开融合效果下降的结果与取舍，保留只读浏览器书签库和本地存储。',
+    seoDescription: '为本地书签建立多路索引并用 RRF 融合，通过对照实验选择默认配置。案例公开融合效果下降的结果与取舍，并记录 v2.3.0 新增的收藏页批量摘要。',
     sections: [
       {
         label: '背景',
@@ -328,7 +330,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: '怎么解',
-        body: '把每条索引当成一个可证伪的假设：四套索引全部建出来，配 RRF 融合，再写一个 eval 命令对 20 余种配置逐个跑同一组查询集。结果发表在 README 里：融合组输给了最简的内容向量配置 5.4 个百分点，加字面索引再掉 5.4pp。于是出厂默认只开赢的那一路，输掉的保留开关但默认关闭。检索之外的一切刻意从简：单文件 SQLite、本地优先、对浏览器书签库永远只读。',
+        body: '把四条索引看作四个待验证的假设，用同一组查询对照 20 余种配置。融合组输给了最简的内容向量配置 5.4 个百分点，加字面索引又掉了 5.4 个百分点，于是默认只开表现最好的一路。书库存放在本地 SQLite，浏览器书签库保持只读。v2.3.0 加入收藏页批量摘要，Windows 安装包内置后台 Chromium，可读取依赖 JavaScript 的公开网页。',
       },
     ],
     tradeoffs: [
@@ -338,7 +340,7 @@ export const cases: CaseStudy[] = [
       },
       {
         title: '放弃了云端同步与账号体系',
-        body: '本地单文件意味着换机器要自己搬数据。但书签是隐私数据，「什么都不上传」这条承诺比同步便利性更值钱。',
+        body: '书库放在本地 SQLite，换机器时需要自己搬文件。生成摘要时，所选模型会处理相应的网页内容。',
       },
     ],
     results: [

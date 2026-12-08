@@ -620,10 +620,17 @@
 
 .case__stack {
   margin-top: 16px;
-  font-family: var(--font-mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.04em;
-  color: var(--fg-faint);
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--fill);
+  color: var(--tint-ink);
+  font-size: var(--t-small);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .case__acts {
@@ -735,6 +742,13 @@
   transition: color 0.15s var(--ease);
 }
 
+.case__data .prov summary {
+  color: var(--tint-ink);
+  font-size: var(--t-small);
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
 .prov summary::-webkit-details-marker {
   display: none;
 }
@@ -781,10 +795,32 @@
   background: #fcfbf7;
 }
 
+.case__data .prov__body {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
 .prov__body .prow {
   grid-template-columns: minmax(0, 1fr);
-  gap: 1px;
-  font-size: var(--t-mini);
+  gap: 3px;
+  padding-block: 9px;
+  border-top: 1px solid var(--line);
+  font-size: var(--t-small);
+  line-height: 1.5;
+}
+
+.prov__body .prow:last-child {
+  padding-bottom: 0;
+}
+
+.prov__body .prow b {
+  color: var(--tint-ink);
+}
+
+.prov__body .prow span {
+  color: var(--fg-dim);
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1080px) {

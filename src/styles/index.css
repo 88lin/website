@@ -462,10 +462,15 @@ button {
 }
 
 .btn--blue {
-  background: var(--brand);
-  color: #fff;
+  background: var(--button-blue, var(--brand-surface));
+  color: var(--on-brand);
   box-shadow: 0 1px 2px rgba(43, 127, 216, 0.2), 0 2px 8px rgba(43, 127, 216, 0.26),
     0 10px 24px rgba(43, 127, 216, 0.18);
+}
+
+.hero__acts .btn--blue,
+.btn--blue.flow__cta {
+  --button-blue: var(--brand);
 }
 
 .btn--blue:hover {
@@ -936,13 +941,29 @@ button {
 
 .deck__dots {
   display: inline-flex;
-  gap: 7px;
+  /* 原来的 7px 间隔分给两侧命中区，外边距抵消首尾多出来的宽度。 */
+  margin-inline: -3.5px;
 }
 
 .deck__dots button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 15px;
+  height: 24px;
+  padding: 0;
+  border-radius: var(--r-pill);
+  transition: width 0.24s var(--ease);
+}
+
+.deck__dots button[data-on] {
+  width: 29px;
+}
+
+.deck__dots button::before {
+  content: '';
   width: 8px;
   height: 8px;
-  padding: 0;
   border-radius: 50%;
   background: #ddd8c8;
   transition:
@@ -950,7 +971,7 @@ button {
     width 0.24s var(--ease);
 }
 
-.deck__dots button[data-on] {
+.deck__dots button[data-on]::before {
   width: 22px;
   border-radius: 4px;
   background: var(--brand);
@@ -1439,13 +1460,7 @@ button {
 /* ============================================================================
    触摸设备：命中区
    ----------------------------------------------------------------------------
-   实测 390×844，可点的东西普遍不到 44px：叠卡圆点 8×8、箭头 34×34、
-   站名 116×33、案例卡里的「打开 ↗」高 25、子页「← 回首页」高 17。
-   WCAG 2.5.5 要 44×44，8px 的圆点连 2.5.8 的 24px 底线都够不上。
-
-   **视觉尺寸一个都不改** —— 那批数值是从参照站量出来的（见 DESIGN.md 第 1 条），
-   这里只用 ::after 往外铺命中区，或用 padding + 等量负 margin 把高度撑到 44
-   而不推动版面。桌面用鼠标，命中区铺开反而会互相压，所以整块锁在 pointer: coarse 里。
+   在窄屏上放大触摸区域，同时保留圆点和箭头的绘制尺寸。
    ========================================================================== */
 
 @media (pointer: coarse) {
@@ -1463,52 +1478,19 @@ button {
     transform: translate(-50%, -50%);
   }
 
-  /*
-    圆点不能靠 ::after 往外铺：8px 宽 + 7px 间距 = 一格才 15px，
-    铺 44px 会和隔壁两颗的命中区叠在一起，叠了之后点下去算谁全看谁画在上面 ——
-    实测有效宽度反而掉到 24px。所以把按钮本体做成真实的命中盒，
-    那颗点改由 ::before 画，格与格不重叠。
-
-    宽度取 28 不是 44：一排五颗 + 两枚箭头，44 的格宽在 320px 上会把控制条挤爆。
-    28 过 WCAG 2.5.8 的 24px 底线，而「翻页」这件事另有两条够 44 的路 ——
-    箭头是 44×44，卡片本身还能直接拖。
-  */
+  /* 圆点取 28px 宽，让按钮与两侧箭头在 320px 下仍能排成一行。 */
   .deck__dots {
     gap: 2px;
+    margin-inline: 0;
   }
 
   .deck__dots button {
-    display: grid;
-    place-items: center;
     width: 28px;
     height: 44px;
-    background: none;
-    /* 本体现在只是个命中盒，形状交给 ::before；圆角跟着站内语言走，
-       免得闸门量 computed 值时把它读成一个 4px 的方按钮 */
-    border-radius: var(--r-pill);
-  }
-
-  .deck__dots button::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #ddd8c8;
-    transition:
-      background-color 0.18s var(--ease),
-      width 0.24s var(--ease);
   }
 
   .deck__dots button[data-on] {
     width: 34px;
-    background: none;
-    border-radius: var(--r-pill);
-  }
-
-  .deck__dots button[data-on]::before {
-    width: 22px;
-    border-radius: 4px;
-    background: var(--brand);
   }
 
   .nav-mark {
