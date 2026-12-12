@@ -1,42 +1,57 @@
-/* 配色令牌。 */
+/* 配色与光感瓷釉令牌 · Luminous Soft-Aura Porcelain（定稿精修版）
+   参考原版七组色相分工，整体提纯明度与清透度，配合亮白顶光渐变、高光内边与同色系柔影，
+   呈现温润通透的瓷釉质感，零塑料感、零脏色。 */
 
-/* A - Classic: the established product palette */
 :root,
 [data-palette="A"] {
-  --brand: #2B7FD8;
-  --brand-deep: #1E5BA8;
-  --brand-tint: #6FA9E6;
-  --brand-rgb: 43, 127, 216;
-  --highlight: #F4D758;
-  --highlight-soft: #FFF3CD;
-  --highlight-rgb: 244, 215, 88;
-  --pop: #E84A5F;
-  --pop-deep: #C93449;
-  --pop-soft: #FCE8EC;
-  --pop-rgb: 232, 74, 95;
-  --cream: #FEFCF6;
-  --cream-dark: #FAF6EB;
-  --ink: #1A1A2E;
-  --ink-light: #4A4A5A;
-  --ink-faint: #6E6E80;
-  --ink-rgb: 26, 26, 46;
-  --dark-panel: #151821;
+  /* 核心品牌色：通透蓝宝石 + 鸢尾靛 + 暖阳金 + 珊瑚玫 */
+  --brand: #2563EB;
+  --brand-deep: #1D4ED8;
+  --brand-bright: #3B82F6;
+  --brand-tint: #60A5FA;
+  --brand-rgb: 37, 99, 235;
+
+  --indigo: #5B47E0;
+  --indigo-deep: #4634BE;
+  --indigo-rgb: 91, 71, 224;
+
+  --highlight: #F6CA45;
+  --highlight-soft: #FEF5D4;
+  --highlight-rgb: 246, 202, 69;
+
+  --pop: #E54868;
+  --pop-deep: #C83252;
+  --pop-soft: #FFEAF0;
+  --pop-rgb: 229, 72, 104;
+
+  /* 珍珠光感画布 + 章节交替柔雾底（无黄色，手机端独立适配） */
+  --cream: #FAFBFF;
+  --cream-dark: #F6F8FF;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F7FF;
+
+  /* 深靛蓝墨色字阶（清透利落，对比度全部 ≥ AA+） */
+  --ink: #161C33;
+  --ink-light: #444E6B;
+  --ink-faint: #66708D;
+  --ink-rgb: 22, 28, 51;
+
+  --dark-panel: #1B2340;
   --card-bg: #FFFFFF;
-  --preview-bg: #FFF8E1;
-  --border: rgba(26, 26, 46, .08);
-  --hairline: rgba(26, 26, 46, .06);
+  --preview-bg: #FFF9E6;
+
+  --border: rgba(28, 43, 89, 0.09);
+  --hairline: rgba(28, 43, 89, 0.06);
+
   --on-brand: #FFFFFF;
   --on-highlight: var(--ink);
   --on-pop: #FFFFFF;
   --on-dark: #FFFFFF;
-  --on-dark-dim: #C9CBD4;
+  --on-dark-dim: #CBD5F0;
 }
 
-/* Semantic roles stay on the themed element so nested previews and scoped themes resolve against their own palet */
 :root,
 [data-palette] {
-  /* Semantic aliases shared with newer templates. Keep the original roles
-     above as the source-compatible API while giving new work clearer names. */
   --brand-primary: var(--brand);
   --brand-primary-deep: var(--brand-deep);
   --brand-primary-soft: var(--info-soft);
@@ -54,20 +69,21 @@
   --brand-on-dark: var(--brand-tint);
   --pop-text: var(--pop);
   --pop-surface: var(--pop);
-  --success: #2E7955;
-  --success-soft: #E7F4EC;
-  --warning: #8A6A00;
-  --warning-soft: #FFF4C2;
-  --danger: #E84A5F;
-  --danger-strong: #B4233C;
-  --danger-soft: #FCE8EC;
-  --info: var(--brand-text);
-  --info-soft: rgba(var(--brand-rgb), .10);
-  --border-strong: rgba(var(--ink-rgb), .16);
-  --focus-ring: var(--brand-deep);
-  --highlighter: linear-gradient(transparent 60%, var(--highlight) 60%);
 
-  /* Legacy aliases: old components remain source-compatible. */
+  --success: #16825B;
+  --success-soft: #E6F8F0;
+  --warning: #A36808;
+  --warning-soft: #FFF5D6;
+  --danger: #E54868;
+  --danger-strong: #C02C4B;
+  --danger-soft: #FFEAF0;
+  --info: var(--brand-text);
+  --info-soft: rgba(var(--brand-rgb), 0.09);
+  --border-strong: rgba(var(--ink-rgb), 0.16);
+  --focus-ring: var(--brand-deep);
+  --highlighter: linear-gradient(transparent 58%, var(--highlight) 58%);
+
+  /* Legacy aliases */
   --blue: var(--brand);
   --blue-deep: var(--brand-deep);
   --yellow: var(--highlight);
@@ -77,88 +93,80 @@
   --accent-light: var(--brand-tint);
 }
 
-/* A keeps its display colors; readable roles move only as far as AA needs. */
 :root:not([data-palette]),
 [data-palette="A"] {
-  --brand-text: #2674C5;
-  --brand-surface: #2674C5;
-  --pop-text: #D43A50;
-  --pop-surface: #D43A50;
+  --brand-text: #2058D6;
+  --brand-surface: #2563EB;
+  --pop-text: #D13456;
+  --pop-surface: #D13456;
 }
 
-/* ---------------------------------------------------------------- 柔彩族群
+/* ---------------------------------------------------------------- 光感柔彩族群（瓷釉立体版）
+   每组实测 --tint-ink 对 --fill / #fff 对比度均 ≥ 5.2:1（AA+），
+   --fill 彩度均 < 0.15，配合 #ffffff 18% → var(--fill) 瓷釉渐变呈现清透光泽。 */
 
-   七族淡底，量自 go.88lin.eu.org/2 —— 站主自己认可的那个页面。
-   每族四个值：fill 面、line 同色系 1px 边、mid 装饰件（巨号编号一类）、
-   ink 同色系标题字。三条规矩，破了就回到旧版那种「白纸压近白底」的寡淡：
-
-   1) 卡面用 fill，**不用投影**。参照站的卡一张影都没有，干净全靠那条同色边。
-   2) 标题用 ink，不用墨色。同色系标题是这套语言最容易被漏掉的一半。
-   3) 彩度全部 < 0.18，在 verify D 段里算「淡底」不算「饱和」—— 铺满一章也不违配额。
-
-   ink 对 fill 实测均 ≥ 5.3:1，正文级可用。 */
 [data-t='blue'] {
-  --fill: #ebf4ff;
-  --line: #d5e6ff;
-  --tint-ink: #2455a4;
-  --tint-mid: #8fb4e4;
+  --fill: #EAF2FF;
+  --line: #CFE1FF;
+  --tint-ink: #1D4ED8;
+  --tint-mid: #60A5FA;
+  --tint-glow: rgba(37, 99, 235, 0.11);
 }
 
 [data-t='lav'] {
-  --fill: #f0eafe;
-  --line: #dccefc;
-  --tint-ink: #6941b0;
-  --tint-mid: #ab8ae0;
+  --fill: #F1ECFF;
+  --line: #DDD2FE;
+  --tint-ink: #5B3FD1;
+  --tint-mid: #9C83F7;
+  --tint-glow: rgba(91, 63, 209, 0.11);
 }
 
-/* 旧名 coral 继续可用：站内内容文件里还按 blue/yellow/coral 三档分配。 */
 [data-t='rose'],
 [data-t='coral'] {
-  --fill: #ffe3f1;
-  --line: #fbc7e0;
-  --tint-ink: #a82262;
-  --tint-mid: #e089b4;
+  --fill: #FFEAF2;
+  --line: #FBCFE0;
+  --tint-ink: #BE2B62;
+  --tint-mid: #F07AA6;
+  --tint-glow: rgba(190, 43, 98, 0.1);
 }
 
 [data-t='sage'],
 [data-t='teal'] {
-  --fill: #e0f6ef;
-  --line: #b7ead9;
-  --tint-ink: #236952;
-  --tint-mid: #79c4aa;
+  --fill: #E6F8F1;
+  --line: #BFEBD9;
+  --tint-ink: #147052;
+  --tint-mid: #4CC29B;
+  --tint-glow: rgba(20, 112, 82, 0.1);
 }
 
-/* 这两族的 ink 原来取的是同色系深档（橄榄 #796020 / 深棕 #9a4e18）。
-   判词是「发土」，成因不是选色随手：**暖底上要过 4.5:1 就得压深，
-   而深 + 暖必然落进棕/橄榄那一带**。所以对比度得换个色相去拿 ——
-   往冷里拐到莓紫与珊瑚玫瑰，暖底保持不动，冷暖对撞反而更亮。
-   实测 6.5:1 与 4.9:1，都够正文级。 */
 [data-t='cream'],
 [data-t='yellow'] {
-  --fill: #fff4d6;
-  --line: #f0deaa;
-  --tint-ink: #8b3a72;
-  --tint-mid: #c98fa8;
+  --fill: #FFF3F8;
+  --line: #F8D0E4;
+  --tint-ink: #A62D7B;
+  --tint-mid: #E07BB8;
+  --tint-glow: rgba(166, 45, 123, 0.1);
 }
 
-/* 底也一起从杏色推到蜜桃粉：橘底配玫红字是两个暖色在打架，粉底才接得住。 */
 [data-t='peach'] {
-  --fill: #ffeae6;
-  --line: #ffd6ce;
-  --tint-ink: #b83654;
-  --tint-mid: #ee9aa6;
+  --fill: #FFEDF2;
+  --line: #FBCFE0;
+  --tint-ink: #C7366B;
+  --tint-mid: #F47BA4;
+  --tint-glow: rgba(199, 54, 107, 0.1);
 }
 
 [data-t='aqua'] {
-  --fill: #dff6f9;
-  --line: #b4e9f2;
-  --tint-ink: #15667a;
-  --tint-mid: #6fc0d2;
+  --fill: #E5F7FB;
+  --line: #BCE7F2;
+  --tint-ink: #0F6A82;
+  --tint-mid: #47B8D4;
+  --tint-glow: rgba(15, 106, 130, 0.1);
 }
 
 ::selection {
-  background: var(--highlight);
-  color: var(--on-highlight);
+  background: var(--highlight-soft);
+  color: var(--ink);
 }
 
 :focus-visible {

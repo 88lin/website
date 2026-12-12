@@ -1,5 +1,5 @@
 /* 令牌、复位、顶栏、按钮、排印零件、00 开场、动效。
-   视觉基准与各条规矩的来由见 DESIGN.md。 */
+   视觉体系：光感柔彩瓷釉（Luminous Soft-Aura Porcelain）。 */
 
 @import './palettes.css';
 @import './sections.css';
@@ -15,8 +15,6 @@
   font-display: swap;
 }
 
-/* 正文兜底。刻意排在 PingFang SC / Noto Sans SC 之后：装了本地中文字的机器
-   一个字节都不下。子集由 scripts/fonts.mjs 生成，改文案要重跑。 */
 @font-face {
   font-family: 'Noto Sans SC Sub';
   src: url('/fonts/NotoSansSC-400.woff2') format('woff2');
@@ -44,73 +42,51 @@
     monospace;
 
   --gutter: clamp(20px, 4vw, 56px);
-  --wrap: 1280px;
-  --s-section: clamp(80px, 11vh, 150px);
-  /* 单行吸顶栏实高，桌面与移动端的锚点共用。 */
+  --wrap: 1260px;
+  --s-section: clamp(72px, 9.5vh, 128px);
   --nav-h: 65px;
 
-  /* 展示字很粗，同样的视觉重量下字号可以比细体小一档。 */
-  --t-hero: clamp(2.5rem, 5.6vw, 4.75rem);
-  /* 章名比上一版大一档。旧值 40px 压不住首屏那个 76px 的大标题，
-     一路滚下来每章开头都像「又一段正文」，这是「越往下越平」的一半原因。 */
-  --t-h2: clamp(1.875rem, 3.4vw, 2.875rem);
-  /* 卡片/分块标题。之前各处各写一个 clamp，层级对不齐。 */
-  --t-h3: clamp(1.1875rem, 1.6vw, 1.375rem);
-  /* 正文比上一版大半档：中文在 16px 上偏挤，17px 才有「读物」的松弛感。 */
-  --t-body: clamp(1rem, 0.94rem + 0.22vw, 1.0938rem);
+  --t-hero: clamp(2.5rem, 5.4vw, 4.625rem);
+  --t-h2: clamp(1.8125rem, 3.3vw, 2.75rem);
+  --t-h3: clamp(1.1875rem, 1.55vw, 1.375rem);
+  --t-body: clamp(1rem, 0.95rem + 0.18vw, 1.0625rem);
   --t-small: 0.875rem;
-  /* 标签 13px。上一版是 12px，而站内还有一大批 11px 的硬编码 ——
-     中文在 11–12px 上笔画糊成一团，Windows 上尤其明显（用户原话「细小的字体极丑」）。
-     这一档是中文次级文字的下限，再小就不该出现在版面上。 */
   --t-label: 0.8125rem;
-  /* 只给纯拉丁/数字的微型文字（年份、计数、序号）。中文一律不许用这一档。 */
   --t-mini: 0.75rem;
 
   --r-sm: 10px;
-  --r-md: 12px;
-  --r-card: 16px;
-  --r-lg: 20px;
+  --r-md: 14px;
+  --r-card: 18px;
+  --r-lg: 22px;
   --r-pill: 999px;
-  /* 柔彩卡专用。参照站所有卡一律 20px，比站内白卡的 16px 松一档 ——
-     淡底大面积的圆角必须更大，16px 压在 380px 宽的面上会显得「方」。 */
-  --r-tint: 20px;
+  --r-tint: 22px;
 
-  /* 墨影只准落在纸面上。饱和色面上的投影必须用那个面自己的色相
-     （见 .contact / .thesis / .btn--blue），否则会发脏发黑。 */
-  --sh-card: 0 1px 2px rgba(26, 26, 46, 0.04), 0 2px 10px rgba(26, 26, 46, 0.045),
-    0 12px 32px rgba(26, 26, 46, 0.06);
-  --sh-lift: 0 2px 4px rgba(26, 26, 46, 0.05), 0 8px 18px rgba(26, 26, 46, 0.07),
-    0 22px 48px rgba(26, 26, 46, 0.09);
-  --sh-pill: 0 1px 2px rgba(26, 26, 46, 0.06), 0 8px 24px rgba(26, 26, 46, 0.08);
+  /* 精致靛蓝环境光三层影：绝不发灰发脏，自带通透空气感 */
+  /* 精致靛蓝环境光三层影：绝不发灰发脏，自带通透空气感 */
+  --sh-card: 0 1px 2px rgba(28, 43, 89, 0.04), 0 6px 16px rgba(28, 43, 89, 0.045),
+    0 18px 38px rgba(37, 99, 235, 0.04);
+  --sh-lift: 0 2px 6px rgba(28, 43, 89, 0.05), 0 14px 28px rgba(28, 43, 89, 0.075),
+    0 28px 54px rgba(37, 99, 235, 0.07);
+  --sh-pill: 0 2px 4px rgba(37, 99, 235, 0.18), 0 10px 24px rgba(37, 99, 235, 0.22);
 
-  /* 分隔线两档。同一个灰度画所有线会让版面读起来「都一样重」；
-     结构线用 --rule，行内的次级分隔用 --rule-soft。 */
-  --rule: #e5e0d3;
-  --rule-soft: #efebe0;
+  /* 受光瓷釉高光：顶边亮白高光 + 极微弱底边收口 */
+  --lit: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(28, 43, 89, 0.03);
+  --face: linear-gradient(180deg, #ffffff 0%, #f9fbff 100%);
 
-  /* --lit 上缘高光 + 下缘暗线（光从上方来），--face 竖向 0.6% 明度落差。
-     两样都极淡，但白卡少了它们就读作「一个白矩形」而不是「一张纸」。 */
-  --lit: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(26, 26, 46, 0.035);
-  --face: linear-gradient(#fff, #fcfbf6);
+  --rule: rgba(28, 43, 89, 0.1);
+  --rule-soft: rgba(28, 43, 89, 0.065);
+  --rule-strong: rgba(28, 43, 89, 0.18);
 
   --fg: var(--ink);
-  --fg-dim: #4a4a5a;
-  --fg-faint: #6e6e80;
+  --fg-dim: var(--ink-light);
+  --fg-faint: var(--ink-faint);
 
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-
-  /* 纸纹砖。seed 写死，构建产物逐字节可复现。 */
-  --paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch' seed='7'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.13'/%3E%3C/svg%3E");
 }
 
-/*
-  章节留白在手机上收一档。11vh 在 844px 高的屏上算出来是 92.8px，
-  上下各一份 —— 那是照着桌面那种「一章一口气」的呼吸量给的，
-  在 390px 宽的屏上占掉的是四分之一屏高。64px 仍然分得开章，但不空转。
-*/
 @media (max-width: 640px) {
   :root {
-    --s-section: 64px;
+    --s-section: 58px;
   }
 }
 
@@ -123,12 +99,9 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  /*
-    锚点落位补偿。顶栏是吸顶的，不补的话点「案例」跳过去，章顶正好落在 y=0，
-    整整一个顶栏的高度盖在上面 —— 实测桌面手机都盖 65px。
-    以前靠章节留白（92.8px）兜着才没露馅，留白一收紧、顶栏一加第二行就穿帮。
-  */
   scroll-padding-top: var(--nav-h);
+  scrollbar-color: #c5cfe6 transparent;
+  scrollbar-width: thin;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -137,75 +110,73 @@ html {
   }
 }
 
-/* 纸纹用平铺的 SVG 噪点砖，**不用** fixed 覆盖层 + mix-blend-mode ——
-   后者会给整页建混合上下文，滚动每帧重新合成。 */
+/* 首屏柔雾粉蓝晨光氛围底（天蓝 + 樱粉 + 极淡薄荷，零黄色；锁定首屏高度，手机端独立收紧） */
 body {
   margin: 0;
-  /* 暖调近白。比 A 组的 --cream 再干净一档：那四个页读起来是「白纸」，
-     不是「米色纸」，米味一重就回到 v9–v12 那种旧感。 */
-  background-color: #fdfcf8;
-  background-image: var(--paper);
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(64% 460px at 84% 40px, rgba(147, 197, 253, 0.34) 0%, rgba(250, 251, 255, 0) 72%),
+    radial-gradient(56% 420px at 14% 80px, rgba(251, 207, 232, 0.3) 0%, rgba(250, 251, 255, 0) 70%),
+    radial-gradient(48% 360px at 54% 260px, rgba(167, 243, 208, 0.16) 0%, rgba(250, 251, 255, 0) 68%);
+  background-size: 100% 760px;
+  background-repeat: no-repeat;
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: var(--t-body);
-  /* 1.8 是中文长正文的甜点：他们那几个页面在 1.7，但那是短段落；
-     本站单段常到四五行，1.7 会挤，2.0 会散。 */
-  line-height: 1.8;
+  line-height: 1.78;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-/* 字距只给正文级元素，**不写在 body 上** —— 会继承到展示字标题上，
-   那本来就是紧字距的海报体，撑开就散了。 */
+@media (max-width: 640px) {
+  body {
+    background-image:
+      radial-gradient(90% 300px at 85% 20px, rgba(147, 197, 253, 0.32) 0%, rgba(250, 251, 255, 0) 72%),
+      radial-gradient(85% 280px at 15% 120px, rgba(251, 207, 232, 0.28) 0%, rgba(250, 251, 255, 0) 70%);
+    background-size: 100% 520px;
+  }
+}
+
 p,
 li,
 summary,
 dd,
 blockquote {
-  letter-spacing: 0.01em;
+  letter-spacing: 0.008em;
 }
 
-/* 中西混排时削掉全角标点多出来的那半个字宽。认不了的浏览器维持原状。 */
 @supports (text-spacing-trim: space-first) {
   body {
     text-spacing-trim: space-first;
   }
 }
 
-/* 滚动条也算版面的一部分。默认那条冷灰在暖纸上很显眼。 */
-html {
-  scrollbar-color: #d9d3c3 transparent;
-  scrollbar-width: thin;
-}
-
 html::-webkit-scrollbar {
-  width: 11px;
+  width: 10px;
 }
 
 html::-webkit-scrollbar-track {
-  background: #f4f1e7;
+  background: var(--cream-dark);
 }
 
 html::-webkit-scrollbar-thumb {
   border: 3px solid transparent;
   border-radius: var(--r-pill);
-  background: #d9d3c3;
+  background: #c5cfe6;
   background-clip: content-box;
 }
 
 html::-webkit-scrollbar-thumb:hover {
-  background: #c3bca8;
+  background: #9fb2db;
   background-clip: content-box;
 }
 
-/* 段落收尾不留孤字。Chrome 117+ / Safari 17.5+ 支持，不支持的浏览器无副作用。 */
 p {
   text-wrap: pretty;
 }
 
-/* 标题按整体平衡断行，避免最后一行只剩两个字。 */
 h1,
 h2,
 h3 {
@@ -233,7 +204,7 @@ button {
 }
 
 ::selection {
-  background: var(--highlight);
+  background: var(--highlight-soft);
   color: var(--ink);
 }
 
@@ -248,10 +219,9 @@ button {
   z-index: 200;
   top: 8px;
   left: 8px;
-  padding: 10px 16px;
-  /* 它聚焦时是这一页唯一露出来的按钮，形状得和别的按钮同一门语言 */
+  padding: 10px 18px;
   border-radius: var(--r-pill);
-  background: var(--ink);
+  background: var(--brand);
   color: #fff;
   font-size: var(--t-small);
   transform: translateY(-160%);
@@ -275,29 +245,27 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(253, 252, 248, 0.92);
-  border-bottom: 1px solid var(--rule);
-  backdrop-filter: saturate(180%) blur(8px);
-  /* 页面滚起来之后顶栏落一道极淡的影，它才真的「浮在」内容上面。 */
-  box-shadow: 0 0 0 rgba(26, 26, 46, 0);
+  background: rgba(250, 251, 255, 0.8);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.24);
+  backdrop-filter: saturate(180%) blur(14px);
+  box-shadow: 0 0 0 rgba(28, 43, 89, 0);
 }
 
 @supports (animation-timeline: scroll()) {
   .nav {
     animation: nav-lift linear both;
     animation-timeline: scroll(root block);
-    /* 只用最前面 120px 的滚动量来做这个过渡，之后保持 */
     animation-range: 0 120px;
   }
 }
 
 @keyframes nav-lift {
   from {
-    box-shadow: 0 0 0 rgba(26, 26, 46, 0);
+    box-shadow: 0 0 0 rgba(28, 43, 89, 0);
   }
 
   to {
-    box-shadow: 0 1px 2px rgba(26, 26, 46, 0.04), 0 8px 24px rgba(26, 26, 46, 0.06);
+    box-shadow: 0 1px 2px rgba(28, 43, 89, 0.04), 0 10px 30px rgba(37, 99, 235, 0.07);
   }
 }
 
@@ -315,28 +283,30 @@ button {
 .nav-mark {
   display: flex;
   align-items: baseline;
-  gap: 9px;
+  gap: 10px;
 }
 
 .nav-mark b {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   font-weight: 400;
   letter-spacing: 0.01em;
+  color: var(--ink);
 }
 
 .nav-mark s {
   text-decoration: none;
   font-family: var(--font-mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  color: var(--fg-faint);
+  font-size: var(--t-mini);
+  letter-spacing: 0.08em;
+  color: var(--brand);
+  font-weight: 600;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(14px, 1.8vw, 30px);
+  gap: clamp(16px, 2vw, 30px);
   font-size: var(--t-small);
 }
 
@@ -347,22 +317,20 @@ button {
   transition: color 0.16s var(--ease);
 }
 
-/* 当前项一条黄色下划线从左侧展开 —— repair 站的做法，照抄。
-   当前章那一项常亮（data-on 由 useActiveSection 写入），hover 只是预览。 */
 .nav-links a::after {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--highlight);
+  height: 2.5px;
+  border-radius: var(--r-pill);
+  background: var(--brand);
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform 0.22s var(--ease);
 }
 
 .nav-links a:hover {
-  color: var(--fg);
+  color: var(--brand-deep);
 }
 
 .nav-links a:hover::after,
@@ -371,36 +339,38 @@ button {
 }
 
 .nav-links a[data-on] {
-  color: var(--fg);
+  color: var(--brand-deep);
   font-weight: 600;
 }
 
 .nav-links .gh {
   font-family: var(--font-mono);
-  color: var(--fg);
+  font-size: var(--t-label);
+  color: var(--fg-dim);
   font-weight: 600;
 }
 
-/* 顶栏常驻的下单入口。
-   每条都写成 `.nav-links .nav-cta`：`.nav-links a` 的特指度 (0,1,1) 比
-   `.nav-cta` (0,1,0) 高，只写后者的话静止态会是墨灰字压在底色上。 */
+.nav-links .gh:hover {
+  color: var(--brand);
+}
+
+/* 顶栏主按钮：蓝宝石瓷釉渐变胶囊 + 顶边光泽 + 同色系通透软影 */
 .nav-links .nav-cta {
-  padding: 9px 18px;
+  padding: 9px 19px;
   border-radius: var(--r-pill);
-  /* 参照站顶栏那枚「博客 ↗」量出来就是 #6941B0，与站内 lav 族的 --tint-ink 同值。
-     原来是实心柠檬黄 —— 黄是这套语言里的**重音**（.mark 那块），
-     拿它做常驻顶栏按钮，等于整页最亮的一块一直钉在右上角，
-     谁也压不住它。紫药丸白字 7:1，比黄底墨字更稳。
-     投影照 DESIGN.md §5：饱和面上的影必须用那个面自己的色相。 */
-  background: #6941b0;
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
   color: #fff;
+  font-size: var(--t-label);
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(105, 65, 176, 0.28), 0 6px 16px rgba(105, 65, 176, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 6px rgba(37, 99, 235, 0.26),
+    0 10px 22px rgba(37, 99, 235, 0.2);
   transition:
     background-color 0.18s var(--ease),
     transform 0.16s var(--ease),
-    box-shadow 0.18s var(--ease);
+    box-shadow 0.2s var(--ease);
 }
 
 .nav-links .nav-cta::after {
@@ -408,10 +378,13 @@ button {
 }
 
 .nav-links .nav-cta:hover {
-  background: #7c4dd8;
+  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
   color: #fff;
   transform: translateY(-1px);
-  box-shadow: 0 2px 5px rgba(105, 65, 176, 0.32), 0 10px 22px rgba(105, 65, 176, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 4px 10px rgba(37, 99, 235, 0.32),
+    0 14px 28px rgba(37, 99, 235, 0.26);
 }
 
 .nav-links .nav-cta:active {
@@ -420,11 +393,10 @@ button {
 }
 
 .nav-links .nav-cta:focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid var(--brand-deep);
   outline-offset: 3px;
 }
 
-/* 窄屏保持单行：先撤章节锚点，再撤 GitHub。下单入口任何宽度都留着。 */
 @media (max-width: 860px) {
   .nav-links a:not(.gh):not(.nav-cta) {
     display: none;
@@ -441,65 +413,64 @@ button {
   }
 }
 
-/* ------------------------------------------------------------------ 按钮 */
-
+/* ------------------------------------------------------------------ 按钮（瓷釉光感质感） */
 
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 15px 26px;
+  padding: 14px 26px;
   border-radius: var(--r-pill);
   font-size: 0.9375rem;
   font-weight: 600;
-  /* --mx / --my 由 useMagnet 写入（指针靠近时朝指针偏几个像素）。 */
   transform: translate(var(--mx, 0px), var(--my, 0px));
   transition:
     transform 0.22s var(--ease),
-    box-shadow 0.18s var(--ease),
-    background-color 0.18s var(--ease),
-    border-color 0.18s var(--ease);
+    box-shadow 0.2s var(--ease),
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease);
 }
 
+/* 主按钮：通透蓝宝石瓷釉胶囊 */
 .btn--blue {
-  background: var(--button-blue, var(--brand-surface));
-  color: var(--on-brand);
-  box-shadow: 0 1px 2px rgba(43, 127, 216, 0.2), 0 2px 8px rgba(43, 127, 216, 0.26),
-    0 10px 24px rgba(43, 127, 216, 0.18);
-}
-
-.hero__acts .btn--blue,
-.btn--blue.flow__cta {
-  --button-blue: var(--brand);
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 2px 6px rgba(37, 99, 235, 0.26),
+    0 12px 26px rgba(37, 99, 235, 0.22);
 }
 
 .btn--blue:hover {
-  background: var(--brand-deep);
+  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
   transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 2px));
-  box-shadow: 0 2px 4px rgba(30, 91, 168, 0.24), 0 6px 14px rgba(30, 91, 168, 0.24),
-    0 16px 34px rgba(30, 91, 168, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.38),
+    0 4px 10px rgba(29, 78, 216, 0.3),
+    0 18px 34px rgba(37, 99, 235, 0.26);
 }
 
 .btn--ghost {
   background: var(--face);
-  border: 1px solid var(--rule);
-  color: var(--fg);
-  box-shadow: var(--lit), var(--sh-card);
+  border: 1px solid #D4DDF2;
+  color: var(--ink);
+  box-shadow: var(--lit), 0 2px 6px rgba(28, 43, 89, 0.045);
 }
 
 .btn--ghost:hover {
-  border-color: var(--fg);
+  border-color: var(--brand-tint);
+  color: var(--brand-deep);
+  background: #fff;
   transform: translate(var(--mx, 0px), calc(var(--my, 0px) - 2px));
-  box-shadow: var(--sh-lift);
+  box-shadow: var(--lit), 0 6px 18px rgba(37, 99, 235, 0.1);
 }
 
-/* :active 排在 :hover 之后，按下时一定压得回去 */
 .btn:active {
   transform: translate(var(--mx, 0px), calc(var(--my, 0px) + 1px)) scale(0.985);
   box-shadow: none;
 }
 
-/* 箭头随按钮一起动。一枚 8px 的位移就够读出「往前走」。 */
 .btn i {
   font-family: var(--font-mono);
   font-style: normal;
@@ -512,8 +483,7 @@ button {
 
 /* ------------------------------------------------------------------ 排印零件 */
 
-/* 实心圆角黄块，压在一两个关键字上。这是这套语言里最认得出的一件。
-   带宽度的色带、不是描边、不是淡底 —— 淡了就等于没画。 */
+/* 暖阳金光感强调块：柔和温润的暖金渐变，立得住视觉重心又不显廉价 */
 .mark {
   position: relative;
   isolation: isolate;
@@ -524,43 +494,42 @@ button {
   content: '';
   position: absolute;
   z-index: -1;
-  inset: 30% -0.1em 10%;
-  background: var(--highlight);
-  border-radius: 5px;
+  inset: 46% -0.08em 8%;
+  background: linear-gradient(180deg, #FDE073 0%, #F6C63B 100%);
+  border-radius: 8px;
 }
 
-/* 柔彩面。取自 go.88lin.eu.org/2：淡底 + 同色系 1px 边，**一张投影都没有**。
-   参照站看着干净全靠那条边 —— 补上投影就回到旧版「一叠白盒子浮在纸上」的观感。
-   配色三件套由 [data-t] 下发（见 palettes.css），这里只管形。 */
 .tinted {
   border: 1px solid var(--line, var(--rule));
   border-radius: var(--r-tint);
-  background: var(--fill, #fff);
+  background: linear-gradient(155deg, #ffffff 18%, var(--fill, #eaf2ff) 100%);
+  box-shadow: var(--lit), var(--sh-card);
 }
 
-/* 同色系标题：这套语言最容易被漏掉的一半。墨色标题压在淡底上，
-   卡就只是「有颜色的白卡」，读不出族群。 */
 .tinted-ink {
   color: var(--tint-ink, var(--fg));
 }
 
-/* 小号灰色大写拉丁 kicker */
 .kicker {
   font-family: var(--font-mono);
-  font-size: var(--t-label);
-  font-weight: 500;
-  letter-spacing: 0.18em;
+  font-size: var(--t-mini);
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--fg-faint);
+  color: var(--brand);
 }
 
-/* 蓝色一行小标题 + 手绘虚线下划线 */
+/* 精致副标题：通透柔蓝浅胶囊衬底或双色光感底线，告别廉价虚线 */
 .lead {
   display: inline-block;
-  padding-bottom: 10px;
-  border-bottom: 2px dashed rgba(43, 127, 216, 0.42);
+  margin-top: clamp(18px, 2.4vh, 28px);
+  padding: 6px 16px;
+  border: 1px solid #CFE1FF;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #FFFFFF 0%, #EEF5FF 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 4px 12px rgba(37, 99, 235, 0.08);
   color: var(--brand-deep);
-  font-size: clamp(1.0625rem, 1.5vw, 1.3125rem);
+  font-size: clamp(0.9375rem, 1.25vw, 1.125rem);
   font-weight: 600;
 }
 
@@ -569,37 +538,34 @@ button {
    ========================================================================== */
 
 .hero {
-  padding-top: clamp(44px, 7vh, 92px);
-  padding-bottom: clamp(48px, 8vh, 104px);
+  padding-top: clamp(44px, 6.5vh, 84px);
+  padding-bottom: clamp(46px, 7vh, 92px);
 }
 
 .hero__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  gap: clamp(32px, 5vw, 80px);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(32px, 5vw, 76px);
   align-items: center;
 }
 
 .hero__h1 {
-  margin-top: clamp(16px, 2.4vh, 26px);
+  margin-top: clamp(16px, 2.2vh, 24px);
   font-family: var(--font-display);
   font-size: var(--t-hero);
   font-weight: 400;
-  line-height: 1.24;
+  line-height: 1.22;
   letter-spacing: 0.005em;
+  color: var(--ink);
 }
 
 .hero__h1 > span {
   display: block;
 }
 
-.hero__lead {
-  margin-top: clamp(22px, 3vh, 34px);
-}
-
 .hero__body {
-  max-width: 32em;
-  margin-top: clamp(18px, 2.4vh, 26px);
+  max-width: 33em;
+  margin-top: clamp(16px, 2.2vh, 24px);
   color: var(--fg-dim);
 }
 
@@ -607,15 +573,15 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: clamp(24px, 3.2vh, 36px);
+  margin-top: clamp(24px, 3vh, 34px);
 }
 
-/*
-  320px 上这两个出口会换行：实测 159 + 144 + 12 = 315，而可用宽只有 280
-  （320 减去左右各 20 的页边）。换行本身不算错，错的是首屏最重要的两个出口
-  一上一下堆起来，第二个被推到折叠线以下。收字号与内边距压回一行。
-  只动 ≤380px —— 360 起本来就是一行，390 / 412 一个像素不变。
-*/
+@media (max-width: 640px) {
+  .hero__acts {
+    justify-content: center;
+  }
+}
+
 @media (max-width: 380px) {
   .hero__acts {
     gap: 8px;
@@ -628,29 +594,19 @@ button {
 }
 
 /* ============================================================================
-   00 开场 · 右栏：案例叠卡
-   ----------------------------------------------------------------------------
-   所有卡都在同一个 grid 单元格里（grid-area: 1/1），所以容器高度 = 最高那张，
-   翻页时高度不跳。位置全靠 transform，DOM 从不重排。
-
-   卡面刻意不做「白卡 + 灰小标题 + 一段话」那套通用件：
-   编号是压在右上角的巨号衬底，项目名竖排在左边一条窄轨上。
-   于是这张卡只露出左边一条边时也认得出是哪一个案例 —— 叠卡才有叠的意义。
+   00 开场 · 右栏：光感瓷釉项目叠卡
    ========================================================================== */
 
 .deck {
   position: relative;
-  /* 后面三张卡往右下错开，给它们留出溢出空间，否则会被裁掉 */
-  padding: 0 clamp(34px, 4vw, 58px) clamp(30px, 3.4vw, 46px) 0;
+  padding: 0 clamp(32px, 3.8vw, 54px) clamp(28px, 3.2vw, 44px) 0;
 }
 
-/* perspective 挂在容器上而不是卡上：这样四张卡共享同一个消失点， 倾斜时整叠像一个物件在动，而不是四张各自转。 */
 .deck__stack {
   display: grid;
   perspective: 1400px;
   border-radius: var(--r-lg);
   cursor: grab;
-  /* 竖向滚动交回页面，横向手势归叠卡 */
   touch-action: pan-y;
   -webkit-user-select: none;
   user-select: none;
@@ -660,7 +616,6 @@ button {
   cursor: grabbing;
 }
 
-/* 焦点环跟着卡的圆角走 */
 .deck__stack:focus-visible {
   outline-offset: 6px;
   border-radius: var(--r-lg);
@@ -668,62 +623,63 @@ button {
 
 .dcard {
   position: relative;
-  /* 每张卡独立分层，背卡的遮罩不能越过自己的层级盖住前面的内容。 */
   z-index: 0;
   visibility: hidden;
   grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  min-height: clamp(272px, 30vw, 348px);
-  padding-left: 46px;
-  border: 1px solid var(--rule);
+  min-height: clamp(284px, 30vw, 360px);
+  padding-left: 50px;
+  border: 1px solid var(--line, #CFE1FF);
   border-radius: var(--r-lg);
-  background: var(--face);
-  box-shadow: var(--lit), 0 2px 8px rgba(26, 26, 46, 0.05), 0 16px 40px rgba(26, 26, 46, 0.1);
+  background: linear-gradient(155deg, #ffffff 30%, var(--fill, #eaf2ff) 100%);
+  box-shadow:
+    var(--lit),
+    0 3px 10px rgba(28, 43, 89, 0.05),
+    0 20px 44px var(--tint-glow, rgba(37, 99, 235, 0.1));
   transition:
-    transform 0.52s var(--ease),
-    box-shadow 0.3s var(--ease);
+    transform 0.42s var(--ease),
+    box-shadow 0.28s var(--ease),
+    border-color 0.22s var(--ease);
 }
 
-/* 只展示前四层；其余项目保留尺寸参与排版，轮到可见槽位时再显示。 */
 .dcard:is([data-slot='0'], [data-slot='1'], [data-slot='2'], [data-slot='3']) {
   visibility: visible;
 }
 
-/* 左边那条窄轨：卡的色相全靠它，不刷满面。 */
+/* 左侧柔彩书脊：去掉顶部那道被圆角切出硬边的色条，保持纯净顺滑的柔彩渐变 */
 .dcard::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
-  width: 46px;
-  border-right: 1px solid var(--rule);
-  background: var(--fill, #fbfaf4);
+  width: 50px;
+  border-right: 1px solid var(--line, var(--rule));
+  background: linear-gradient(180deg, var(--fill, #eaf2ff) 0%, #ffffff 100%);
 }
 
-/* 巨号编号衬底。 */
 .dcard__ghost {
   position: absolute;
   z-index: 0;
-  right: 18px;
-  bottom: 14px;
+  right: 20px;
+  bottom: 58px;
   font-family: var(--font-display);
-  font-size: clamp(5rem, 9vw, 7.5rem);
+  font-size: clamp(4.75rem, 8vw, 6.75rem);
   font-weight: 400;
-  line-height: 0.82;
-  letter-spacing: -0.03em;
-  color: var(--fill, #f1efe6);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  color: var(--line, #d5e6ff);
+  opacity: 0.7;
   pointer-events: none;
   user-select: none;
 }
 
-/* 项目名竖排在窄轨上。等宽 + 宽字距，读起来像标本瓶上的标签。 */
 .dcard__spine {
   position: absolute;
   z-index: 2;
   left: 0;
   bottom: 18px;
-  width: 46px;
+  width: 50px;
   font-family: var(--font-mono);
   font-size: var(--t-mini);
   font-weight: 600;
@@ -732,58 +688,57 @@ button {
   white-space: nowrap;
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  color: var(--fg-faint);
-}/* 槽位 → 位置。 */
+  color: var(--tint-ink, var(--brand-deep));
+}
+
 .dcard[data-slot='0'] {
   z-index: 4;
   transform: translate3d(var(--dx, 0px), 0, 0) rotate(var(--rot, 0deg))
     rotateY(calc(var(--px, 0) * 5deg)) rotateX(calc(var(--py, 0) * -3.5deg));
 }
 
-/* 后面那几张跟着倾一点点，差速让整叠有厚度 */
 .dcard:not([data-slot='0']) {
   transform-origin: 50% 50%;
 }
 
 .dcard[data-slot='0']:hover {
-  box-shadow: var(--lit), var(--sh-lift);
+  border-color: var(--tint-mid, var(--brand-tint));
+  box-shadow:
+    var(--lit),
+    0 6px 18px rgba(28, 43, 89, 0.06),
+    0 28px 56px var(--tint-glow, rgba(37, 99, 235, 0.14));
 }
 
 .dcard[data-slot='1'] {
   z-index: 3;
-  transform: translate3d(20px, 15px, 0) scale(0.966) rotate(1.3deg)
+  transform: translate3d(18px, 14px, 0) scale(0.968) rotate(1.1deg)
     rotateY(calc(var(--px, 0) * 3.4deg));
 }
 
 .dcard[data-slot='2'] {
   z-index: 2;
-  transform: translate3d(38px, 29px, 0) scale(0.933) rotate(2.6deg)
+  transform: translate3d(35px, 27px, 0) scale(0.936) rotate(2.2deg)
     rotateY(calc(var(--px, 0) * 2.2deg));
 }
 
 .dcard[data-slot='3'] {
   z-index: 1;
-  transform: translate3d(54px, 41px, 0) scale(0.902) rotate(3.9deg)
+  transform: translate3d(50px, 38px, 0) scale(0.905) rotate(3.3deg)
     rotateY(calc(var(--px, 0) * 1.2deg));
 }
 
-/* 拖拽中不要过渡，否则手感变成「跟不上」 */
 .deck__stack[data-dragging] .dcard[data-slot='0'] {
   transition: none;
 }
 
-/* 拖动时倾斜让位给位移：同时又倾又移会读成「卡在抖」 */
 .deck__stack[data-dragging] .dcard {
   --px: 0;
   --py: 0;
 }
 
-/* 倾斜的回正过渡跟位移共用一条 transition（见 .dcard），松手自然回位 */
-
-/* 压在后面的卡蒙一层**页面底色**，不用 opacity 也不用 brightness()： opacity 会让后卡透出前卡的字，brightness 会把纸压成脏灰（等于偷偷做深色模式）。 */
 .dcard:not([data-slot='0']) {
   pointer-events: none;
-  box-shadow: var(--lit), 0 2px 6px rgba(26, 26, 46, 0.04), 0 10px 24px rgba(26, 26, 46, 0.07);
+  box-shadow: var(--lit), 0 2px 6px rgba(28, 43, 89, 0.04), 0 12px 26px rgba(28, 43, 89, 0.06);
 }
 
 .dcard:not([data-slot='0'])::after {
@@ -792,44 +747,44 @@ button {
   z-index: 3;
   inset: 0;
   border-radius: inherit;
-  background: #fdfcf8;
+  background: var(--cream);
 }
 
 .dcard[data-slot='1']::after {
-  opacity: 0.46;
+  opacity: 0.42;
 }
 
 .dcard[data-slot='2']::after {
-  opacity: 0.68;
+  opacity: 0.64;
 }
 
 .dcard[data-slot='3']::after {
-  opacity: 0.84;
+  opacity: 0.82;
 }
 
 .dcard__say {
   position: relative;
   z-index: 1;
-  padding: clamp(20px, 2.2vw, 28px) clamp(20px, 2.2vw, 28px) 0;
+  padding: clamp(22px, 2.4vw, 30px) clamp(22px, 2.4vw, 30px) 0;
 }
 
 .dcard__meta {
   display: flex;
   align-items: center;
   gap: 9px;
-  /* 这一行里有中文（角色），所以不用等宽 */
   font-size: var(--t-label);
-  letter-spacing: 0.08em;
-  color: var(--fg-faint);
+  letter-spacing: 0.06em;
+  color: var(--tint-ink, var(--fg-faint));
+  font-weight: 500;
 }
 
-/* 分隔用的小方点，不用「·」—— 等宽字里的间隔号偏细，摆在宽字距里会消失。 */
 .dcard__meta s {
   width: 3px;
   height: 3px;
   flex: none;
   border-radius: 50%;
   background: currentcolor;
+  opacity: 0.55;
   text-decoration: none;
 }
 
@@ -837,50 +792,50 @@ button {
   margin-top: 12px;
   max-width: 18em;
   font-family: var(--font-display);
-  font-size: clamp(1.3125rem, 2vw, 1.75rem);
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
   font-weight: 400;
-  line-height: 1.34;
+  line-height: 1.32;
+  color: var(--ink);
 }
 
-/* 项目卡没有子页，一句话交代不清它是什么。行高比正文紧半档：
-   所有卡共用一个 grid 单元格，高度取最高那张，松了会把整叠撑破。 */
 .dcard__blurb {
   margin-top: 10px;
   font-size: var(--t-label);
-  line-height: 1.75;
+  line-height: 1.72;
   color: var(--fg-dim);
 }
 
 .dcard__stack {
-  margin-top: 12px;
+  margin-top: 14px;
   font-family: var(--font-mono);
   font-size: var(--t-mini);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   color: var(--fg-faint);
 }
 
 .dcard__nums {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(16px, 2vw, 30px);
-  margin-top: clamp(18px, 2.2vw, 26px);
+  gap: clamp(18px, 2.2vw, 32px);
+  margin-top: clamp(18px, 2.2vw, 24px);
   padding-top: 14px;
-  border-top: 1px dashed var(--rule-soft);
+  border-top: 1px solid var(--line, var(--rule-soft));
 }
 
 .dcard__nums b {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.5625rem;
   font-weight: 400;
+  font-variant-numeric: tabular-nums;
   line-height: 1.12;
+  color: var(--tint-ink, var(--brand-deep));
 }
-
 
 .dcard__nums s {
   display: block;
   text-decoration: none;
-  margin-top: 1px;
+  margin-top: 2px;
   font-size: var(--t-mini);
   color: var(--fg-faint);
 }
@@ -890,12 +845,23 @@ button {
   z-index: 1;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 8px;
   margin-top: auto;
-  padding: 18px clamp(20px, 2.2vw, 28px) 20px;
+  padding: 15px clamp(22px, 2.4vw, 30px);
+  border-top: 1px solid var(--line, var(--rule-soft));
+  background: rgba(255, 255, 255, 0.72);
   font-size: var(--t-small);
   font-weight: 600;
-  color: var(--brand-deep);
+  color: var(--tint-ink, var(--brand-deep));
+  transition:
+    background-color 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+
+.dcard__go:hover {
+  background: #ffffff;
+  color: var(--brand);
 }
 
 .dcard__go i {
@@ -908,7 +874,7 @@ button {
   transform: translateX(4px);
 }
 
-/* ---- 叠卡的操作条：这一版真的能用，所以摆在明面上 ---- */
+/* ---- 叠卡控制条 ---- */
 
 .deck__ctl {
   display: flex;
@@ -922,17 +888,20 @@ button {
   height: 34px;
   flex: none;
   border-radius: 50%;
-  border: 1px solid var(--rule);
+  border: 1px solid #D4DDF2;
   background: var(--face);
-  box-shadow: var(--lit), var(--sh-card);
+  box-shadow: var(--lit), 0 2px 6px rgba(37, 99, 235, 0.07);
   font-family: var(--font-mono);
+  color: var(--brand-deep);
   transition:
     border-color 0.16s var(--ease),
+    background-color 0.16s var(--ease),
     transform 0.14s var(--ease);
 }
 
 .deck__arrow:hover {
-  border-color: var(--fg);
+  border-color: var(--brand);
+  background: #fff;
 }
 
 .deck__arrow:active {
@@ -941,7 +910,6 @@ button {
 
 .deck__dots {
   display: inline-flex;
-  /* 原来的 7px 间隔分给两侧命中区，外边距抵消首尾多出来的宽度。 */
   margin-inline: -3.5px;
 }
 
@@ -962,10 +930,10 @@ button {
 
 .deck__dots button::before {
   content: '';
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: #ddd8c8;
+  background: #CBD5EA;
   transition:
     background-color 0.18s var(--ease),
     width 0.24s var(--ease);
@@ -973,7 +941,7 @@ button {
 
 .deck__dots button[data-on]::before {
   width: 22px;
-  border-radius: 4px;
+  border-radius: var(--r-pill);
   background: var(--brand);
 }
 
@@ -987,11 +955,6 @@ button {
     display: none;
   }
 
-  /*
-    提示文字一撤，控制条右边就没东西撑了 —— 箭头和圆点靠左挤着，
-    右边空 74px，整条读作「没对齐」。居中就行。
-    桌面不能这么做：那里 hint 还在，左对齐才是对的。
-  */
   .deck__ctl {
     justify-content: center;
   }
@@ -1007,59 +970,23 @@ button {
   }
 }
 
-/* 窄屏收窄错位量：390px 上 54px 的横向错位会把后卡推出视口。 */
 @media (max-width: 640px) {
   .deck {
-    /*
-      右侧不再留 34px。那段本是给后三张卡错位用的，代价是把前卡 —— 首屏最大的
-      那个视觉块 —— 整个推成左 20 右 54，实测偏左 34px，而同屏其他块一律左右各 20，
-      整个首屏读作歪的。
-
-      34px 是按旧的 54px 错位量留的，现在错位只有 11/20/22px，让它们直接错进
-      页边那 20px gutter 就够（卡片 transform 溢出不影响文档宽度，实测横溢仍是 0）。
-      前卡因此和 .chap / .svc / .case / .contact 这些块左右对齐。
-    */
     padding: 0 0 28px;
   }
 
-  /*
-    操作条不额外抵消 .deck 的 34px 右留白。那段留白是给后三张卡错位用的，
-    容器因此正好收成前卡的宽度，配合上面 1080px 那条的 justify-content: center，
-    整条就居中在卡片上（实测左右各 37px）。
-    试过用负 margin 把它撑回 350 再居中 —— 那样是居中在视口上，而卡片本身
-    靠左 17px，看着仍然偏。
-  */
-
-  /*
-    左侧那条 46px 的族色带连着竖排书脊一起收掉。它们是一套：职责是「卡只露出
-    左边一条边时也认得出是哪个案例」。但窄屏错位量只有 11px，46px 的带子被前卡
-    整个盖住，一次都露不出来 —— 实测它和书脊合吃 66px 左留白，正文只剩 230px，
-    卡片读作又瘦又高（宽高比 0.77）。
-
-    收成 6px 一道色条而不是整个删掉：族色是五张卡的识别标记，删了五张全白。
-    正文拿回 40px（230 → 270，+17%）。
-  */
   .dcard {
-    padding-left: 6px;
+    padding-left: 0;
   }
 
   .dcard::before {
-    width: 6px;
-    /* 6px 的条再加一道边线会读成「两条线」，而且内容会压在边线上 */
-    border-right: 0;
+    display: none;
   }
 
   .dcard__spine {
     display: none;
   }
 
-  /*
-    错位量跟着视口缩。卡片宽度是「视口 − 40」，而错位量若写死，视口越窄卡片占比
-    越大、错位后越容易顶边 —— 实测写死 22px 时 320px 上最后一张卡右缘正好落在
-    视口边上（余量 0）、360px 余 1px。横溢闸门抓不到它，因为 transform 的溢出
-    不计入文档宽度，但看上去就是贴死了没有呼吸。
-    上限仍是放大前卡之后实测的安全值；下限保证最窄屏上也还看得出是「一叠」。
-  */
   .dcard[data-slot='1'] {
     transform: translate3d(clamp(8px, 2.8vw, 11px), 9px, 0) scale(0.976) rotate(0.9deg);
   }
@@ -1073,61 +1000,61 @@ button {
   }
 }
 
-/* ---- 彩色读数卡 ---- */
+/* ---- 光感四色读数带：通透瓷釉渐变 + 鲜明和谐彩色数字 ---- */
 
-/* 四个读数排成**一条**读数带，不是四张卡。 */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(38px, 6vh, 72px);
-  border-radius: var(--r-card);
+  margin-top: clamp(36px, 5.5vh, 64px);
+  border: 1px solid #DAE3F5;
+  border-radius: var(--r-lg);
+  background: var(--surface);
   overflow: hidden;
-  box-shadow: var(--sh-card);
+  box-shadow: var(--lit), var(--sh-card);
 }
 
 .stat {
-  padding: clamp(18px, 2vw, 26px);
-  background: var(--fill, transparent);
+  padding: clamp(20px, 2.2vw, 28px);
+  background: linear-gradient(165deg, #ffffff 12%, var(--fill, #f5f7fd) 100%);
+  transition: background-color 0.2s var(--ease);
 }
 
 .stat + .stat {
-  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.9);
+  border-left: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: inset 1px 0 0 rgba(28, 43, 89, 0.05);
 }
 
 .stat b {
   display: block;
-  /* 大数字用展示字，不用等宽：book 页那三个彩色数字就是粗体，
-     等宽体在这个尺寸上偏工程、不够精神。 */
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-size: clamp(1.875rem, 2.8vw, 2.5rem);
   font-weight: 400;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.005em;
   line-height: 1.1;
-  color: var(--tint-ink, var(--fg));
+  color: var(--tint-ink, var(--brand));
 }
 
 .stat s {
   display: block;
   text-decoration: none;
-  margin-top: 6px;
+  margin-top: 7px;
   font-size: var(--t-small);
-  color: var(--fg-dim);
+  font-weight: 600;
+  color: var(--ink);
 }
 
-
-/* 读数带是一个整体，末格不能是纯白 —— 那样看起来像带子断在这儿。
-   给一档中性暖灰，色相为零但明度接住前面三格。 */
 .stat[data-t='plain'] {
-  background: #f7f4ec;
+  background: linear-gradient(165deg, #ffffff 12%, #F1ECFF 100%);
 }
 
 .stat[data-t='plain'] b {
-  color: var(--fg);
+  color: #5B3FD1;
 }
 
 .stat__src {
   display: block;
-  margin-top: 8px;
+  margin-top: 6px;
   font-family: var(--font-mono);
   font-size: var(--t-mini);
   line-height: 1.5;
@@ -1138,23 +1065,32 @@ button {
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .stat:nth-child(3),
+  .stat:nth-child(4) {
+    border-top: 1px solid rgba(28, 43, 89, 0.06);
+  }
+
+  .stat:nth-child(3) {
+    border-left: 0;
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 460px) {
   .stats {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .stat + .stat {
+    border-left: 0;
+    box-shadow: none;
+    border-top: 1px solid rgba(28, 43, 89, 0.06);
+  }
 }
 
 /* ============================================================================
    章序轨
-   ----------------------------------------------------------------------------
-   固定在左边空白里的一条编号索引。这一页七章九屏高，顶栏只放得下三个锚点，
-   读者滚到第五屏既不知道在第几章，也没有直达入口。
-
-   只出现编号与一根短横；hover 整条轨才把章名滑出来 —— 版心 1280 居中，
-   左边空白只有 130px 上下，常显章名会压到正文上，而 hover 是短暂的。
-   ≥1240px 才出现：再窄的屏幕没有空白可用，硬塞就是遮字。
    ========================================================================== */
 
 .crail {
@@ -1177,21 +1113,19 @@ button {
     align-items: center;
     gap: 9px;
     height: 26px;
-    /* 命中区往右铺开一点，指针不必精确打在 8px 的横线上 */
     padding-right: 40px;
     font-family: var(--font-mono);
     font-size: var(--t-mini);
     letter-spacing: 0.06em;
-    color: #b8b2a0;
+    color: #9BA7C4;
     transition: color 0.16s var(--ease);
   }
 
-  /* 短横：当前章加长并染色。这是轨上唯一常显的图形。 */
   .crail i {
     width: 12px;
     height: 2px;
     flex: none;
-    border-radius: 1px;
+    border-radius: 2px;
     background: currentcolor;
     transition:
       width 0.24s var(--ease),
@@ -1200,17 +1134,18 @@ button {
 
   .crail a[data-on] {
     color: var(--brand);
+    font-weight: 600;
   }
 
   .crail a[data-on] i {
-    width: 26px;
+    width: 24px;
+    background: var(--brand);
   }
 
   .crail a:hover {
-    color: var(--fg);
+    color: var(--brand-deep);
   }
 
-  /* 章名默认收起。用 max-width 而不是 display，才能有滑出的过渡。 */
   .crail span {
     max-width: 0;
     overflow: hidden;
@@ -1237,52 +1172,36 @@ button {
 
 /* ============================================================================
    入场与滚动动效
-   ----------------------------------------------------------------------------
-   用户的判词是「滑动也没有效果」。上一版只有一种动作：整块淡入 + 上移 14px。
-   一种动作用在七章上，等于没有动作。
-
-   这一版分四层，全部由 CSS transition 承担，JS 只负责在进视口时加一个 .is-in：
-     1) 章头开幕：编号浮起 → 细线从左画到右 → 章名遮片上移 → 说明淡入（四步有时序）
-     2) 遮片揭示：大号展示字用 clip-path 从下往上开，不是淡入
-     3) 数据条生长：写作章那组量表按真实比例长出来，动作本身在传达数据
-     4) 顶部进度条：滚动驱动（scroll-timeline），零 JS
-   纪律没变：默认状态永远是「已经可见」，只有挂上 .js 之后才允许藏。
-   减弱动效时全部退化为静态，不是变慢。
    ========================================================================== */
-
-/* ---- 1) 通用揭示：淡入 + 上移 ---- */
 
 .js [data-stagger]:not([data-stagger='mask']) {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(14px);
 }
 
 .js [data-stagger]:not([data-stagger='mask']).is-in {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.62s var(--ease),
-    transform 0.62s var(--ease);
+    opacity 0.58s var(--ease),
+    transform 0.58s var(--ease);
 }
 
-/* ---- 2a) 首屏大标题：逐字揭示 ---- */
-/* 每个字自己从下方浮起并回正，28ms 一个，三行首尾相接连成一句。 */
 .js .hero__h1 .ch {
   display: inline-block;
   opacity: 0;
-  transform: translateY(0.4em) rotate(2.5deg);
+  transform: translateY(0.35em) rotate(2deg);
 }
 
 .js .hero__h1.is-in .ch {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.44s var(--ease),
-    transform 0.72s var(--ease);
-  transition-delay: calc(var(--i, 0) * 28ms);
+    opacity 0.42s var(--ease),
+    transform 0.68s var(--ease);
+  transition-delay: calc(var(--i, 0) * 26ms);
 }
 
-/* 黄块跟着它盖住的那几个字一起出现，不能先画块再填字 */
 .js .hero__h1 .mark::before {
   transform: scaleX(0);
   transform-origin: 0 50%;
@@ -1290,14 +1209,10 @@ button {
 
 .js .hero__h1.is-in .mark::before {
   transform: none;
-  transition: transform 0.5s var(--ease);
-  /* 延迟对齐它盖住的第一个字：line1 长度 + line2Pre 长度，写死在这里不划算，
-     取一个够接近的值即可 —— 早半拍比晚半拍好看。 */
+  transition: transform 0.48s var(--ease);
   transition-delay: 0.2s;
 }
 
-/* ---- 2) 遮片揭示：给大号展示字用 ---- */
-/* clip-path 的四边都留负值：中文展示字有出头与斜度，inset(0) 会在收尾那一帧 把字的边缘切出一条硬边。 */
 .js [data-stagger='mask'] {
   clip-path: inset(0 -8% 108% -8%);
   transform: translateY(10px);
@@ -1307,23 +1222,21 @@ button {
   clip-path: inset(-14% -8% -14% -8%);
   transform: none;
   transition:
-    clip-path 0.9s var(--ease),
-    transform 0.9s var(--ease);
+    clip-path 0.85s var(--ease),
+    transform 0.85s var(--ease);
 }
-
-/* ---- 3) 章头开幕 ---- */
 
 .js .chap__no {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
 }
 
 .js .chap.is-in .chap__no {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.5s var(--ease),
-    transform 0.5s var(--ease);
+    opacity 0.48s var(--ease),
+    transform 0.48s var(--ease);
 }
 
 .js .chap__label::after {
@@ -1333,7 +1246,7 @@ button {
 
 .js .chap.is-in .chap__label::after {
   transform: none;
-  transition: transform 0.9s 0.08s var(--ease);
+  transition: transform 0.85s 0.08s var(--ease);
 }
 
 .js .chap__label {
@@ -1342,7 +1255,7 @@ button {
 
 .js .chap.is-in .chap__label {
   opacity: 1;
-  transition: opacity 0.5s 0.5s var(--ease);
+  transition: opacity 0.45s 0.14s var(--ease);
 }
 
 .js .chap__title {
@@ -1351,24 +1264,22 @@ button {
 
 .js .chap.is-in .chap__title {
   clip-path: inset(-14% -8% -14% -8%);
-  transition: clip-path 0.85s 0.16s var(--ease);
+  transition: clip-path 0.8s 0.14s var(--ease);
 }
 
 .js .chap__intro {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(8px);
 }
 
 .js .chap.is-in .chap__intro {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.6s 0.34s var(--ease),
-    transform 0.6s 0.34s var(--ease);
+    opacity 0.56s 0.28s var(--ease),
+    transform 0.56s 0.28s var(--ease);
 }
 
-/* ---- 4) 数据条生长 ---- */
-/* 写作章那组标签量表：条按真实比例长出来。 */
 .js .bars__track i {
   transform: scaleX(0);
   transform-origin: 0 50%;
@@ -1376,17 +1287,15 @@ button {
 
 .js .bars li.is-in .bars__track i {
   transform: none;
-  transition: transform 0.85s 0.1s var(--ease);
+  transition: transform 0.8s 0.08s var(--ease);
 }
 
-/* ---- 5) 顶部滚动进度条 ---- */
-/* 滚动驱动动画（scroll-timeline），不写一行 JS，也不占主线程。 */
 .nav__prog {
   display: none;
   position: absolute;
   z-index: 1;
   inset: auto 0 -1px 0;
-  height: 2px;
+  height: 2.5px;
   transform-origin: 0 50%;
   background: var(--brand);
 }
@@ -1443,11 +1352,6 @@ button {
     transition: none;
   }
 
-  /*
-    指针驱动的那两样（磁吸、微倾）由钩子直接不挂，这里只把变量兜成 0。
-    注意**不能**写 transform: none —— 叠卡的槽位偏移也在 transform 里，
-    清掉的话四张卡会完全重叠。减弱动效要关的是动作，不是布局。
-  */
   .btn,
   .deck__stack .dcard {
     --mx: 0px;
@@ -1459,8 +1363,6 @@ button {
 
 /* ============================================================================
    触摸设备：命中区
-   ----------------------------------------------------------------------------
-   在窄屏上放大触摸区域，同时保留圆点和箭头的绘制尺寸。
    ========================================================================== */
 
 @media (pointer: coarse) {
@@ -1478,7 +1380,6 @@ button {
     transform: translate(-50%, -50%);
   }
 
-  /* 圆点取 28px 宽，让按钮与两侧箭头在 320px 下仍能排成一行。 */
   .deck__dots {
     gap: 2px;
     margin-inline: 0;

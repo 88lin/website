@@ -1,24 +1,22 @@
 /* ============================================================================
    案例子页 /case/:slug/
-   ----------------------------------------------------------------------------
-   不为子页新造形状：读数卡、虚线数据面板、胶囊按钮全部复用首页零件。
-   子页独有的只有两个 —— 编号竖轴的三段（背景/卡在哪/怎么解）与「关键取舍」两卡。
+   视觉体系：光感柔彩瓷釉（Luminous Soft-Aura Porcelain）
    ========================================================================== */
 
 .cpage {
-  padding-top: clamp(28px, 5vh, 56px);
-  padding-bottom: clamp(60px, 9vh, 120px);
+  padding-top: clamp(28px, 5vh, 52px);
+  padding-bottom: clamp(56px, 8vh, 108px);
 }
 
 .cpage__miss {
-  padding-block: 25vh;
+  padding-block: 24vh;
   text-align: center;
   color: var(--fg-dim);
 }
 
 .cpage__miss a {
   font-weight: 600;
-  color: var(--brand-deep);
+  color: var(--brand);
 }
 
 .cpage__miss h1 {
@@ -34,16 +32,16 @@
 
 .cpage__back a {
   font-family: var(--font-mono);
-  font-size: var(--t-small);
-  color: var(--fg-faint);
+  font-size: var(--t-label);
+  color: var(--brand);
+  font-weight: 600;
   transition: color 0.15s var(--ease);
 }
 
 .cpage__back a:hover {
-  color: var(--fg);
+  color: var(--indigo);
 }
 
-/* 实测只有 58×17 —— 子页唯一的返回路径，手机上得够得着。视觉不动，只撑命中区。 */
 @media (pointer: coarse) {
   .cpage__back a {
     display: inline-block;
@@ -55,8 +53,8 @@
 /* ---- 页头 ---- */
 
 .cpage__hd {
-  margin-top: clamp(22px, 4vh, 44px);
-  padding-bottom: clamp(24px, 4vh, 40px);
+  margin-top: clamp(22px, 3.6vh, 40px);
+  padding-bottom: clamp(24px, 3.6vh, 38px);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -76,8 +74,9 @@
 
 .cpage__name {
   font-family: var(--font-mono);
-  font-size: 1.125rem;
+  font-size: 1.0625rem;
   font-weight: 600;
+  color: var(--ink);
 }
 
 .cpage__cn {
@@ -89,9 +88,10 @@
   margin-top: 16px;
   max-width: 24em;
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 4.4vw, 3.5rem);
+  font-size: clamp(1.875rem, 4.2vw, 3.375rem);
   font-weight: 400;
-  line-height: 1.26;
+  line-height: 1.25;
+  color: var(--ink);
 }
 
 .cpage__spec,
@@ -115,31 +115,32 @@
 
 .cpage__summary {
   max-width: 46em;
-  margin-top: 20px;
+  margin-top: 18px;
   color: var(--fg-dim);
 }
 
 .cpage__byline a {
+  color: var(--brand);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .cpage__stats {
-  margin-top: clamp(26px, 4vh, 44px);
+  margin-top: clamp(24px, 3.6vh, 40px);
 }
 
 /* ---- 三段：编号竖轴 ---- */
 
 .cpage__flow {
   display: grid;
-  gap: clamp(28px, 4vh, 48px);
-  margin-top: clamp(48px, 8vh, 96px);
+  gap: clamp(26px, 3.6vh, 44px);
+  margin-top: clamp(44px, 7vh, 84px);
   max-width: 46em;
 }
 
 .step {
   padding-left: clamp(18px, 2.4vw, 30px);
-  border-left: 2px solid var(--rule);
+  border-left: 2px solid var(--line, #CFE1FF);
 }
 
 .step__k {
@@ -154,17 +155,13 @@
   font-size: var(--t-label);
   letter-spacing: 0.12em;
   font-variant-numeric: tabular-nums;
-  color: var(--fg-faint);
-}
-
-/* 三段的编号跟着本案例的色相走，读者一眼能把子页和首页那一行对上。 */
-.cpage__flow .step__k b {
   color: var(--tint-ink, var(--brand));
 }
 
 .step__k span {
   font-family: var(--font-display);
-  font-size: 1.3125rem;
+  font-size: 1.375rem;
+  color: var(--ink);
 }
 
 .step__b {
@@ -172,11 +169,11 @@
   color: var(--fg-dim);
 }
 
-/* ---- 关键取舍 ---- */
+/* ---- 关键取舍：晨光暖金瓷釉卡 ---- */
 
 .offs {
-  margin-top: clamp(52px, 8vh, 104px);
-  padding-top: clamp(28px, 4vh, 44px);
+  margin-top: clamp(48px, 7vh, 92px);
+  padding-top: clamp(26px, 3.6vh, 40px);
   border-top: 1px solid var(--rule);
 }
 
@@ -185,6 +182,7 @@
   font-size: var(--t-h2);
   font-weight: 400;
   line-height: 1.3;
+  color: var(--ink);
 }
 
 .offs__lead {
@@ -196,14 +194,16 @@
 .offs__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: clamp(22px, 3.2vw, 52px);
-  margin-top: clamp(22px, 3vh, 34px);
+  gap: clamp(18px, 2.6vw, 32px);
+  margin-top: clamp(22px, 3vh, 32px);
 }
 
-/* 取舍用黄色左边条：全站黄色只做「注意看这里」的重音，这一块正是要读者停下来的地方。 */
 .off {
-  padding-left: clamp(16px, 2vw, 26px);
-  border-left: 4px solid var(--highlight);
+  padding: clamp(22px, 2.4vw, 28px);
+  border: 1px solid #F3DEA0;
+  border-radius: var(--r-tint);
+  background: linear-gradient(155deg, #FFFDF7 16%, #FFF4D6 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 28px rgba(217, 152, 24, 0.08);
 }
 
 .off h3 {
@@ -211,19 +211,20 @@
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 1.4;
+  color: var(--ink);
 }
 
 .off p {
   margin-top: 10px;
   font-size: var(--t-small);
-  line-height: 1.85;
+  line-height: 1.82;
   color: var(--fg-dim);
 }
 
 /* ---- 出处与操作 ---- */
 
 .cpage__prov {
-  margin-top: clamp(48px, 7vh, 88px);
+  margin-top: clamp(44px, 6.5vh, 80px);
   max-width: 52em;
 }
 
@@ -231,14 +232,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: clamp(30px, 5vh, 52px);
+  margin-top: clamp(28px, 4.5vh, 48px);
 }
 
 /* ---- 其它案例 ---- */
 
 .cpage__more {
-  margin-top: clamp(56px, 9vh, 104px);
-  padding-top: clamp(24px, 4vh, 38px);
+  margin-top: clamp(52px, 8vh, 92px);
+  padding-top: clamp(24px, 3.6vh, 36px);
   border-top: 1px solid var(--rule);
 }
 
@@ -250,11 +251,11 @@
 }
 
 .cpage__more li {
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid var(--rule-soft);
 }
 
 .cpage__more li:last-child {
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule-soft);
 }
 
 .cpage__more a {
@@ -262,18 +263,24 @@
   grid-template-columns: 12em minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 16px;
-  padding: 16px 4px;
-  transition: background-color 0.15s var(--ease);
+  padding: 16px 12px;
+  margin-inline: -12px;
+  border-radius: var(--r-md);
+  transition:
+    background-color 0.15s var(--ease),
+    box-shadow 0.15s var(--ease);
 }
 
 .cpage__more a:hover {
-  background: #fbfaf5;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.07);
 }
 
 .cpage__more b {
   font-family: var(--font-mono);
   font-size: 0.9375rem;
   font-weight: 600;
+  color: var(--brand-deep);
 }
 
 .cpage__more span {
@@ -284,7 +291,7 @@
 .cpage__more i {
   font-family: var(--font-mono);
   font-style: normal;
-  color: var(--fg-faint);
+  color: var(--brand-tint);
 }
 
 @media (max-width: 720px) {

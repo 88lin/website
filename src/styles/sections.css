@@ -1,108 +1,98 @@
 /* ============================================================================
-   茉灵智库 · 章节样式
-   ----------------------------------------------------------------------------
-   令牌、复位、顶栏、按钮、排印零件与 00 开场在 index.css；这里只放 01–06 章。
+   茉灵智库 · 章节样式（01–06）
+   视觉体系：光感柔彩瓷釉（Luminous Soft-Aura Porcelain）
    ========================================================================== */
 
 /* ------------------------------------------------------------------ 章骨架 */
 
-/* 地面色两档严格交替（v9「整章刷饱和底没有任何排版能救」之后的定论）：
-   paper = 页面底 #fdfcf8，alt = 极淡的紫白。
-   alt 原来是纯白，而纸底本身就近白 —— 两档之间几乎没有落差，
-   一路滚下来读作「一张纸到底」。参照站走的是 奶油 ↔ 淡紫白，色相拐一下，
-   章与章的边界才立得住。彩度 0.02，仍在 verify D 段的「纸」桶里。 */
-/*
-  章头上方比章尾下方少一档。章与章之间的净空白 = 上章 padding-bottom + 下章
-  padding-top，等距时实测 199px（桌面）／129px（手机）—— 一片空白里还夹着一次
-  地面换色，读起来像「这一章是不是已经结束了」。
-
-  偏向上章尾部而不是两边平分：章头本身有 kicker + 巨号编号 + 大标题三层重量，
-  上方不需要和章尾一样多的留白；空白挂在上章那边，标题就更贴近它自己的章节。
-  收完是 178 / 115。地面色交替还在，章界不靠留白也立得住。
-*/
 .sec {
-  padding-block: calc(var(--s-section) * 0.8) var(--s-section);
+  padding-block: calc(var(--s-section) * 0.85) var(--s-section);
 }
 
+/* 交替章采用章节级轻盈粉蓝柔雾底（按章节局部渲染，手机竖屏不拉伸失真） */
 .sec[data-tone='alt'] {
-  background-color: #f6f5fc;
-  /* 白章也铺同一张纸纹砖，否则两档地面一张有肌理一张没有，交界处会露馅 */
-  background-image: var(--paper);
-  border-block: 1px solid #e8e6f4;
+  background-color: var(--cream-dark);
+  background-image: linear-gradient(180deg, #F5F8FF 0%, #FBF7FC 52%, #F4F9FF 100%);
+  border-block: 1px solid rgba(147, 197, 253, 0.22);
 }
 
-/* 章头 = 刊头。 */
+/* 章头：彩色展示编号 + 瓷釉柔彩胶囊 + 柔和细线 + 展示字章名 */
 .chap {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   align-items: end;
-  column-gap: clamp(14px, 1.8vw, 26px);
-  margin-bottom: clamp(34px, 5vh, 64px);
+  column-gap: clamp(16px, 2vw, 28px);
+  margin-bottom: clamp(32px, 4.5vh, 56px);
 }
 
-/* 编号与章名药丸同色系，色相由 [data-t] 下发。原来是三条 data-t 硬写颜色，
-   加一族就要补一条；改成读 --tint-ink 之后，七族自动跟上。 */
 .chap__no {
   grid-column: 1;
   grid-row: 1 / 3;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6.4vw, 6.25rem);
+  font-size: clamp(3rem, 6vw, 5.75rem);
   font-weight: 400;
-  /* 0.78 让数字的底缘正好落在章名标题的基线上 */
   line-height: 0.78;
   letter-spacing: -0.02em;
   color: var(--tint-ink, var(--brand));
 }
 
-/* 章名做成等宽小药丸，取自参照站的 `✦ 01 · ls works/`。
-   原来是一行宽字距灰字 + 一条横线，形状太弱，章头全靠那个巨号数字撑 ——
-   数字一走神就找不到章的边界。药丸是个「形状」，扫得到。 */
 .chap__label {
   grid-column: 2;
   grid-row: 1;
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2vw, 22px);
-  /* 章名是中文，走无衬线。等宽字里的中文在 Windows 上回落雅黑，
-     笔画粗细和拉丁部分对不齐，小字号下很脏。 */
+  gap: clamp(12px, 1.8vw, 22px);
   font-size: var(--t-label);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--fg-faint);
 }
 
 .chap__label > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 5px 14px 5px 12px;
-  border: 1px solid var(--line, var(--rule));
+  border: 1px solid var(--line, #CFE1FF);
   border-radius: var(--r-pill);
-  background: var(--fill, transparent);
-  color: var(--tint-ink, var(--fg-faint));
+  background: linear-gradient(180deg, #ffffff 0%, var(--fill, #eaf2ff) 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 8px var(--tint-glow, rgba(37, 99, 235, 0.08));
+  color: var(--tint-ink, var(--brand-deep));
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   white-space: nowrap;
+}
+
+.chap__label > span::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tint-mid, var(--brand));
 }
 
 .chap__label::after {
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--rule);
+  background: linear-gradient(90deg, var(--line, var(--rule)) 0%, rgba(28, 43, 89, 0.04) 100%);
 }
 
 .chap__title {
   grid-column: 2;
   grid-row: 2;
-  margin-top: clamp(8px, 1.2vh, 14px);
+  margin-top: clamp(10px, 1.2vh, 14px);
   font-family: var(--font-display);
   font-size: var(--t-h2);
   font-weight: 400;
-  line-height: 1.18;
+  line-height: 1.2;
+  color: var(--ink);
 }
 
 .chap__intro {
   grid-column: 1 / -1;
   grid-row: 3;
   max-width: 46em;
-  margin-top: clamp(14px, 2vh, 22px);
+  margin-top: clamp(14px, 1.8vh, 20px);
   color: var(--fg-dim);
 }
 
@@ -116,13 +106,13 @@
   }
 }
 
-/* ------------------------------------------------------- 数据面板（全站唯一） */
+/* ------------------------------------------------------- 数据面板（案例子页复用） */
 
 .panel {
-  border: 1.5px dashed rgba(26, 26, 46, 0.2);
+  border: 1px solid var(--line, #D4DDF2);
   border-radius: var(--r-card);
-  background: var(--face);
-  box-shadow: var(--sh-card);
+  background: linear-gradient(170deg, #ffffff 45%, var(--fill, #f2f6ff) 100%);
+  box-shadow: var(--lit), var(--sh-card);
   overflow: hidden;
 }
 
@@ -131,9 +121,8 @@
   align-items: center;
   gap: 12px;
   padding: 13px 18px;
-  border-bottom: 1px solid var(--rule);
-  background: #fcfbf7;
-  box-shadow: inset 0 3px 0 var(--tint-mid, var(--brand));
+  border-bottom: 1px solid var(--line, var(--rule-soft));
+  background: rgba(255, 255, 255, 0.82);
 }
 
 .panel__dots {
@@ -141,7 +130,6 @@
   gap: 6px;
 }
 
-/* macOS 三色圆点。 */
 .panel__dots s {
   width: 10px;
   height: 10px;
@@ -162,52 +150,53 @@
 }
 
 .panel__title {
-  font-size: var(--t-small);
+  font-family: var(--font-mono);
+  font-size: var(--t-mini);
   color: var(--fg-dim);
 }
 
 .panel__body {
-  padding: clamp(16px, 2vw, 24px);
+  padding: clamp(18px, 2.2vw, 26px);
 }
 
 .panel__rule {
   height: 1px;
   margin: 16px 0 14px;
-  background: var(--rule);
+  background: var(--rule-soft);
 }
-
 
 .pnums {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(16px, 2.4vw, 34px);
+  gap: clamp(18px, 2.4vw, 36px);
 }
 
 .pnum b {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
   line-height: 1.15;
+  color: var(--tint-ink, var(--brand-deep));
 }
 
 .pnum s {
   display: block;
   text-decoration: none;
-  margin-top: 2px;
+  margin-top: 3px;
   font-size: var(--t-label);
   color: var(--fg-faint);
 }
 
-/* 键值行：左键右值，等宽，虚线分隔。数字的出处就摆在这里。 */
 .prow {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 12px;
-  padding-block: 7px;
-  border-top: 1px dashed var(--rule-soft);
-  /* 出处是整句中文，不能用等宽 */
+  padding-block: 8px;
+  border-top: 1px solid var(--rule-soft);
   font-size: var(--t-label);
-  line-height: 1.75;
+  line-height: 1.7;
 }
 
 .prow:first-of-type {
@@ -216,10 +205,11 @@
 
 .prow b {
   font-weight: 600;
+  color: var(--ink);
 }
 
 .prow span {
-  color: var(--fg-faint);
+  color: var(--fg-dim);
 }
 
 @media (max-width: 520px) {
@@ -230,66 +220,84 @@
 }
 
 /* ============================================================================
-   01 服务 —— 两栏分栏清单（报纸分类广告的排法）
+   01 服务 —— 光感柔彩瓷釉两栏矩阵 + 立体三步流程带
    ========================================================================== */
 
+/* 价格说明：柔和樱桃奶霜瓷釉横条，去棕色、轻盈优雅 */
 .svc-note {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 6px 12px;
-  margin-bottom: clamp(22px, 3vh, 34px);
-  padding: 14px 20px;
-  border: 1px solid #f0deaa;
+  gap: 6px 14px;
+  margin-bottom: clamp(22px, 3vh, 32px);
+  padding: 15px 22px;
+  border: 1px solid #F6D2E4;
   border-radius: var(--r-tint);
-  background: #fff4d6;
+  background: linear-gradient(145deg, #FFFDFE 10%, #FFF2F7 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 20px rgba(166, 45, 123, 0.08);
   font-size: var(--t-small);
   color: var(--fg-dim);
 }
 
-.svc__item[id] { scroll-margin-top: 100px; }
-.cooperation { margin-top: 32px; max-width: 52em; }
-.cooperation > h3 { font-size: var(--t-small); }
-.cooperation summary { min-height: 44px; color: var(--fg-dim); font-size: var(--t-small); }
-.cooperation .prov__body { font-size: var(--t-small); color: var(--fg-dim); }
-
 .svc-note b {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: 400;
-  color: #8b3a72;
+  color: #A62D7B;
 }
 
-/* 六张柔彩卡，两栏。
-   上一版是「两栏分栏清单」—— 一个盒子都没有，全靠栏间竖线 + 条间横线立版式。
-   那个排法本身没错，错在**整章没有一块有颜色的面**：六条内容压在近白纸上，
-   跟前后章的地面色差不到一档，滚过去只剩一片灰。站主的判词是
-   「下滑后面的就不太好看」，这一章是最重的一处。
+.svc-note b::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #F47BA4 0%, #C7366B 100%);
+}
 
-   改成参照站那套：淡底 + 同色系边 + 白药丸词条，六件活六个族，
-   两栏网格里左右与上下邻居都不同族（分配见 site.ts）。
-   和 03 作品那条横推轨不撞型：那边是会动的轨，这边是站定的网格。 */
+.svc__item[id] {
+  scroll-margin-top: 100px;
+}
+
 .svc {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(16px, 1.8vw, 24px);
+  gap: clamp(18px, 2vw, 24px);
 }
 
+/* 六张光感瓷釉卡：亮白顶光自然过渡到清透柔彩底，立体通透 */
 .svc__item {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  column-gap: clamp(12px, 1.6vw, 22px);
-  padding: clamp(22px, 2.6vw, 32px) clamp(20px, 2.4vw, 30px);
+  column-gap: clamp(14px, 1.8vw, 24px);
+  padding: clamp(24px, 2.6vw, 32px) clamp(22px, 2.4vw, 30px);
   border: 1px solid var(--line);
   border-radius: var(--r-tint);
-  background: var(--fill);
+  background: linear-gradient(155deg, #ffffff 18%, var(--fill) 100%);
+  box-shadow:
+    var(--lit),
+    0 2px 6px rgba(28, 43, 89, 0.035),
+    0 14px 32px var(--tint-glow, rgba(37, 99, 235, 0.08));
+  transition:
+    transform 0.24s var(--ease),
+    border-color 0.22s var(--ease),
+    box-shadow 0.24s var(--ease);
 }
 
-/* 编号走 --tint-mid：--line 那一档压在同族卡面上几乎看不见（实测 #dccefc 压
-   #f0eafe），--tint-ink 又会和标题抢。中间这一档才读得出「锚」的分量。 */
+.svc__item:hover {
+  transform: translateY(-3px);
+  border-color: var(--tint-mid);
+  box-shadow:
+    var(--lit),
+    0 6px 16px rgba(28, 43, 89, 0.05),
+    0 22px 44px var(--tint-glow, rgba(37, 99, 235, 0.13));
+}
+
 .svc__no {
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 3.4vw, 3.25rem);
+  font-size: clamp(2.125rem, 3.2vw, 3rem);
   font-weight: 400;
   line-height: 0.86;
   letter-spacing: -0.02em;
@@ -301,42 +309,43 @@
   font-size: var(--t-h3);
   font-weight: 400;
   line-height: 1.32;
+  color: var(--tint-ink);
 }
 
 .svc__b {
   margin-top: 10px;
   font-size: var(--t-small);
-  line-height: 1.85;
+  line-height: 1.82;
   color: var(--fg-dim);
 }
 
-/* 这一排是整章的转化面：读者在扫形状，不是读句子。
-   淡底卡上用同族淡色药丸等于没画，所以反过来走白面 + 同色系字。 */
+/* 关键词条：白瓷胶囊 + 柔彩细边 + 同色系精字 */
 .svc__does {
   list-style: none;
   margin: 16px 0 0;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .svc__does li {
-  padding: 5px 11px;
+  padding: 5px 12px;
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 1px 2px rgba(28, 43, 89, 0.03);
   font-size: var(--t-label);
-  line-height: 1.5;
+  line-height: 1.48;
   font-weight: 500;
   color: var(--tint-ink);
 }
 
 .svc__meta {
   display: grid;
-  grid-template-columns: 2.6em minmax(0, 1fr);
-  gap: 4px 12px;
-  margin: 16px 0 0;
+  grid-template-columns: 2.8em minmax(0, 1fr);
+  gap: 5px 12px;
+  margin: 18px 0 0;
   padding-top: 14px;
   border-top: 1px solid var(--line);
 }
@@ -344,7 +353,8 @@
 .svc__meta dt {
   font-family: var(--font-mono);
   font-size: var(--t-mini);
-  letter-spacing: 0.08em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   line-height: 1.85;
   color: var(--tint-ink);
 }
@@ -375,26 +385,26 @@
 
 /* ---- 三步流程 ---- */
 
-/* 三步流程做成一块白面板，压在六张柔彩卡下面。
-   原来只有一条 2px 墨线分隔 —— 卡片化之后那条硬线成了整章最重的一笔，
-   比六张卡还抢眼。白面在一片柔彩里反而是「让位」的那一档。 */
 .flow {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  column-gap: clamp(20px, 3vw, 44px);
-  row-gap: clamp(20px, 3vh, 30px);
-  margin-top: clamp(26px, 3.6vh, 40px);
-  padding: clamp(24px, 3vw, 34px) clamp(22px, 2.8vw, 32px);
-  border: 1px solid var(--rule);
+  align-items: center;
+  column-gap: clamp(24px, 3vw, 48px);
+  row-gap: clamp(20px, 2.8vh, 28px);
+  margin-top: clamp(26px, 3.4vh, 38px);
+  padding: clamp(26px, 3vw, 36px) clamp(24px, 2.8vw, 34px);
+  border: 1px solid #D4DDF2;
   border-radius: var(--r-tint);
-  background: #fff;
+  background: linear-gradient(170deg, #ffffff 30%, #F2F6FF 100%);
+  box-shadow: var(--lit), var(--sh-card);
 }
 
 .flow__h {
   grid-column: 1 / -1;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.3125rem;
+  font-weight: 400;
+  color: var(--ink);
 }
 
 .flow__ol {
@@ -404,7 +414,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2.4vw, 32px);
+  gap: clamp(18px, 2.4vw, 32px);
 }
 
 .flow__ol li {
@@ -416,14 +426,14 @@
   content: '→';
   position: absolute;
   top: 0.1em;
-  left: calc(-1 * clamp(16px, 2.4vw, 32px) / 2 - 0.35em);
+  left: calc(-1 * clamp(18px, 2.4vw, 32px) / 2 - 0.35em);
   font-family: var(--font-mono);
-  color: var(--rule);
+  color: var(--brand-tint);
 }
 
 .flow__ol b {
   position: absolute;
-  top: -0.06em;
+  top: -0.04em;
   left: 0;
   font-family: var(--font-display);
   font-size: 1.75rem;
@@ -437,13 +447,14 @@
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
+  color: var(--ink);
 }
 
 .flow__ol p {
-  margin-top: 6px;
+  margin-top: 5px;
   font-size: var(--t-label);
-  line-height: 1.75;
-  color: var(--fg-faint);
+  line-height: 1.72;
+  color: var(--fg-dim);
 }
 
 .flow__cta {
@@ -463,21 +474,10 @@
     gap: 18px;
   }
 
-  /* 竖排时编号已经说清顺序，那枚箭头没地方站，直接撤 */
   .flow__ol li + li::before {
     content: none;
   }
 
-  /*
-    按钮拉成整行、里面的字居中。桌面它在右侧列，竖排之后孤立在左下角，
-    只占 52% 宽、右边空 146px —— 和章尾 .hub 那枚是同一个毛病：
-    横向布局换行后，按钮没跟着拉平，看着像布局塌了。
-
-    justify-content 要写在 .flow__cta 自己身上：这个类是直接挂在 <a class="btn
-    btn--blue flow__cta"> 上的，它就是那枚按钮，不是包着按钮的容器。
-    先前写成 .flow__cta .btn，选择器选不到任何东西，按钮拉满了而文字还靠左 ——
-    实测内容中心偏左 72px。
-  */
   .flow__cta {
     grid-column: 1;
     justify-self: stretch;
@@ -485,18 +485,54 @@
   }
 }
 
+/* ---- 合作前先看 ---- */
+
+.cooperation {
+  margin-top: clamp(28px, 3.6vh, 42px);
+  max-width: 52em;
+}
+
+.cooperation > h3 {
+  font-family: var(--font-mono);
+  font-size: var(--t-mini);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 10px;
+}
+
+.cooperation .prov {
+  margin-top: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.cooperation .prov:last-of-type {
+  border-bottom: 1px solid var(--rule);
+}
+
+.cooperation summary {
+  min-height: 48px;
+  padding-block: 12px;
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+
+.cooperation .prov__body {
+  margin: 0 0 16px;
+  padding: 0 0 0 18px;
+  border: 0;
+  border-left: 2px solid var(--brand-tint);
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--t-small);
+  line-height: 1.75;
+  color: var(--fg-dim);
+}
+
 /* ============================================================================
-   02 案例 —— 账目行
-   ----------------------------------------------------------------------------
-   整章一个盒子都没有。上一版是「四行 × 同一张虚线面板」，被判模板化，判得对：
-   同一个盒子连排四遍，第二遍起就不再有信息，只剩节奏。
-
-   这一版靠三件事立版式：
-   1) 1px 细线分隔行，不用卡片分隔 —— 读起来是一张账，不是一叠卡
-   2) 左侧编号轨：巨号编号 + 项目名 + 年份，一条虚线与正文分开
-   3) 右侧实测数字排成账目表（目录/发票的排法），点数虚线一行一条
-
-   奇偶行整行镜像：编号轨与账目表左右互换。节奏是交替的，不是重复的。
+   02 案例 —— 交替三列账目行 + 光感柔彩实测面板
    ========================================================================== */
 
 .cases__in {
@@ -505,10 +541,10 @@
 
 .case {
   display: grid;
-  grid-template-columns: clamp(96px, 10vw, 150px) minmax(0, 1fr) clamp(200px, 21vw, 272px);
-  column-gap: clamp(18px, 2.6vw, 44px);
+  grid-template-columns: clamp(96px, 10vw, 150px) minmax(0, 1fr) clamp(224px, 23vw, 294px);
+  column-gap: clamp(20px, 2.8vw, 44px);
   row-gap: clamp(20px, 3vh, 32px);
-  padding-block: clamp(36px, 6vh, 68px);
+  padding-block: clamp(34px, 5.4vh, 60px);
   border-top: 1px solid var(--rule);
 }
 
@@ -516,16 +552,11 @@
   border-bottom: 1px solid var(--rule);
 }
 
-/*
-  三列都显式钉在第一行。不写 grid-row 的话，镜像行（idx 在第 3 列、data 在第 1 列）
-  会触发 grid 的稀疏自动放置：列号必须递增，于是 say 与 data 各自被推到新的一行，
-  版面变成阶梯。这个坑踩过一次，注释留着。
-*/
 .case__idx {
   grid-column: 1;
   grid-row: 1;
-  padding-right: clamp(14px, 1.8vw, 26px);
-  border-right: 1px dashed var(--rule);
+  padding-right: clamp(14px, 1.8vw, 24px);
+  border-right: 1px solid var(--line, var(--rule-soft));
 }
 
 .case__say {
@@ -533,30 +564,31 @@
   grid-row: 1;
 }
 
-/* 实测表落在一块同族淡面上。整章原来一个盒子都没有 —— 账目行那套排法本身立得住，
-   但六行全铺在近白纸上，一章两千多像素高只有细线，读下来是空的。
-   给右侧这一列一块淡底，行与行之间就有了「一块一块」的节奏，
-   而左侧编号轨与中间正文仍然裸在纸上，不至于变成又一叠卡片。 */
+/* 实测账目卡：光感柔彩瓷釉面 + 白高光内边 + 同色系环境光影 */
 .case__data {
   grid-column: 3;
   grid-row: 1;
-  padding: clamp(16px, 1.8vw, 22px) clamp(16px, 1.8vw, 20px);
+  align-self: start;
+  padding: clamp(18px, 2vw, 24px);
   border: 1px solid var(--line);
   border-radius: var(--r-tint);
-  background: var(--fill);
+  background: linear-gradient(160deg, #ffffff 20%, var(--fill) 100%);
+  box-shadow:
+    var(--lit),
+    0 2px 6px rgba(28, 43, 89, 0.035),
+    0 14px 32px var(--tint-glow, rgba(37, 99, 235, 0.08));
 }
 
-/* 奇数行整行镜像。三列宽度也要跟着倒过来，否则文本会被塞进窄列。 */
 .case[data-flip='1'] {
-  grid-template-columns: clamp(200px, 21vw, 272px) minmax(0, 1fr) clamp(96px, 10vw, 150px);
+  grid-template-columns: clamp(224px, 23vw, 294px) minmax(0, 1fr) clamp(96px, 10vw, 150px);
 }
 
 .case[data-flip='1'] .case__idx {
   grid-column: 3;
   padding-right: 0;
-  padding-left: clamp(14px, 1.8vw, 26px);
+  padding-left: clamp(14px, 1.8vw, 24px);
   border-right: 0;
-  border-left: 1px dashed var(--rule);
+  border-left: 1px solid var(--line, var(--rule-soft));
   text-align: right;
 }
 
@@ -566,11 +598,10 @@
 
 /* ---- 编号轨 ---- */
 
-/* 行编号排到和章头刊头同一档（5.75rem）。 */
 .case__no {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(3rem, 5.8vw, 5.75rem);
+  font-size: clamp(3rem, 5.4vw, 5.25rem);
   font-weight: 400;
   line-height: 0.82;
   letter-spacing: -0.02em;
@@ -583,13 +614,14 @@
   font-size: var(--t-label);
   font-weight: 600;
   line-height: 1.5;
+  color: var(--ink);
   word-break: break-word;
 }
 
 .case__cn {
   margin-top: 4px;
   font-size: var(--t-label);
-  line-height: 1.6;
+  line-height: 1.55;
   color: var(--fg-faint);
   overflow-wrap: anywhere;
 }
@@ -597,9 +629,10 @@
 .case__year {
   margin-top: 10px;
   font-family: var(--font-mono);
-  font-size: var(--t-label);
+  font-size: var(--t-mini);
   letter-spacing: 0.1em;
-  color: var(--fg-faint);
+  color: var(--tint-ink);
+  opacity: 0.78;
 }
 
 /* ---- 正文 ---- */
@@ -607,14 +640,15 @@
 .case__claim {
   max-width: 22em;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
   font-weight: 400;
   line-height: 1.32;
+  color: var(--ink);
 }
 
 .case__sum {
-  max-width: 36em;
-  margin-top: 16px;
+  max-width: 38em;
+  margin-top: 14px;
   color: var(--fg-dim);
 }
 
@@ -622,12 +656,14 @@
   margin-top: 16px;
   width: fit-content;
   max-width: 100%;
-  padding: 5px 10px;
+  padding: 5px 14px;
   border: 1px solid var(--line);
-  border-radius: var(--r-sm);
-  background: var(--fill);
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #ffffff 0%, var(--fill) 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 3px rgba(28, 43, 89, 0.03);
   color: var(--tint-ink);
-  font-size: var(--t-small);
+  font-family: var(--font-mono);
+  font-size: var(--t-mini);
   font-weight: 600;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -641,16 +677,10 @@
 }
 
 .case__acts .btn {
-  padding: 11px 20px;
+  padding: 10px 19px;
   font-size: var(--t-small);
 }
 
-/*
-  窄屏两个一行等宽，落单的那个占满整行。自然换行的结果是
-  「看完整案例 / 在线体验」挤在第一行、「源码」单独缩在第二行左边，
-  右边空 261px —— 而这个形态在六个案例里重复六遍。
-  flex-grow 让落单的那个自己长满，不用给按钮数量写死规则（案例有 2 个的也有 3 个的）。
-*/
 @media (max-width: 560px) {
   .case__acts .btn {
     flex: 1 1 calc(50% - 5px);
@@ -661,15 +691,16 @@
 /* ---- 账目表 ---- */
 
 .case__dh {
-  display: inline-block;
-  padding-bottom: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 8px;
   border-bottom: 2px solid var(--tint-mid);
   font-family: var(--font-display);
   font-size: 1.0625rem;
   color: var(--tint-ink);
 }
 
-/* 账目行。 */
 .ledger {
   list-style: none;
   margin: 6px 0 0;
@@ -680,32 +711,34 @@
   display: flex;
   align-items: baseline;
   gap: 9px;
-  padding-block: 10px;
-}
-
-/* 悬停时引线由点变实、数值往右让 3px。 */
-.ledger li i {
-  transition: border-bottom-color 0.18s var(--ease);
-}
-
-.ledger li b {
-  transition: transform 0.18s var(--ease);
-}
-
-.ledger li:hover i {
-  border-bottom-style: solid;
-  border-bottom-color: var(--rule);
-}
-
-.ledger li:hover b {
-  transform: translateX(3px);
+  padding-block: 9px;
 }
 
 .ledger li i {
   flex: 1 1 auto;
   min-width: 18px;
   height: 0.72em;
-  border-bottom: 1px dotted var(--rule);
+  border-bottom: 1px dotted var(--line);
+  transition: border-bottom-color 0.18s var(--ease);
+}
+
+.ledger li b {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--tint-ink);
+  transition: transform 0.18s var(--ease);
+}
+
+.ledger li:hover i {
+  border-bottom-style: solid;
+  border-bottom-color: var(--tint-mid);
+}
+
+.ledger li:hover b {
+  transform: translateX(3px);
 }
 
 .ledger li span {
@@ -714,39 +747,34 @@
   color: var(--fg-dim);
 }
 
-.ledger li b {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: normal;
-  white-space: nowrap;
-  color: var(--tint-ink);
-}
-
-/* ---- 数字出处：折起来，但一定留着 ---- */
+/* ---- 数字出处 ---- */
 
 .prov {
-  margin-top: 16px;
+  margin-top: 14px;
 }
 
 .prov summary {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   list-style: none;
   cursor: pointer;
   font-size: var(--t-label);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   color: var(--fg-faint);
   transition: color 0.15s var(--ease);
 }
 
+.case__data .prov {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
 .case__data .prov summary {
+  justify-content: space-between;
   color: var(--tint-ink);
-  font-size: var(--t-small);
+  font-size: var(--t-label);
   font-weight: 600;
-  letter-spacing: normal;
 }
 
 .prov summary::-webkit-details-marker {
@@ -754,10 +782,9 @@
 }
 
 .prov summary:hover {
-  color: var(--fg);
+  color: var(--ink);
 }
 
-/* 加号 → 减号。两根线，竖的那根在展开时收掉。 */
 .prov summary i {
   position: relative;
   width: 9px;
@@ -789,10 +816,10 @@
 
 .prov__body {
   margin-top: 10px;
-  padding: 10px 13px;
-  border: 1px dashed rgba(26, 26, 46, 0.18);
+  padding: 12px 14px;
+  border: 1px solid var(--line, var(--rule));
   border-radius: var(--r-sm);
-  background: #fcfbf7;
+  background: rgba(255, 255, 255, 0.78);
 }
 
 .case__data .prov__body {
@@ -804,10 +831,10 @@
 .prov__body .prow {
   grid-template-columns: minmax(0, 1fr);
   gap: 3px;
-  padding-block: 9px;
+  padding-block: 8px;
   border-top: 1px solid var(--line);
-  font-size: var(--t-small);
-  line-height: 1.5;
+  font-size: var(--t-label);
+  line-height: 1.55;
 }
 
 .prov__body .prow:last-child {
@@ -834,7 +861,7 @@
     grid-column: 1;
     grid-row: 1;
     padding: 0 clamp(12px, 2vw, 20px) 0 0;
-    border-right: 1px dashed var(--rule);
+    border-right: 1px solid var(--line, var(--rule-soft));
     border-left: 0;
     text-align: left;
   }
@@ -849,7 +876,7 @@
   .case[data-flip='1'] .case__data {
     grid-column: 2;
     grid-row: 2;
-    max-width: 30em;
+    max-width: 32em;
   }
 }
 
@@ -859,11 +886,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /*
-    单栏时三块必须各占一行。只把列数改成 1 而不动 grid-row 的话，
-    上面那条规则里 idx 与 say 都还钉在第 1 行，就会叠在一起 ——
-    390px 上编号轨正好压在案例论点上，实机截图里抓到过。
-  */
   .case__idx,
   .case[data-flip='1'] .case__idx {
     grid-column: 1;
@@ -874,7 +896,7 @@
     gap: 10px;
     padding: 0 0 12px;
     border: 0;
-    border-bottom: 1px dashed var(--rule);
+    border-bottom: 1px solid var(--line, var(--rule-soft));
   }
 
   .case__name,
@@ -895,64 +917,68 @@
     grid-row: 3;
   }
 
-  /* 编号在单行里不再需要那么大，它旁边就是项目名 */
   .case__no {
     font-size: 2.25rem;
   }
 }
 
 /* ============================================================================
-   04 主线
+   04 主线 —— 光感双轴对比 + 暖阳论点 + 柔彩技术栈词表
    ========================================================================== */
 
 .tracks {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 46px);
+  gap: clamp(20px, 3vw, 44px);
 }
 
-/* 两条线各占一块淡面。原来「只染条不刷面」—— 那是整页还没有柔彩卡时的判断，
-   现在前后左右都是淡底，这一章裸在纸上反而成了全页唯一的空档。 */
 .track {
-  padding: clamp(20px, 2.4vw, 28px);
+  padding: clamp(24px, 2.6vw, 32px);
   border: 1px solid var(--line);
   border-radius: var(--r-tint);
-  background: var(--fill);
+  background: linear-gradient(155deg, #ffffff 18%, var(--fill) 100%);
+  box-shadow:
+    var(--lit),
+    0 2px 6px rgba(28, 43, 89, 0.035),
+    0 14px 32px var(--tint-glow, rgba(37, 99, 235, 0.08));
 }
 
 .track[data-side='a'] {
-  --fill: #ffe3f1;
-  --line: #fbc7e0;
-  --tint-ink: #a82262;
+  --fill: #FFEAF2;
+  --line: #FBCFE0;
+  --tint-ink: #BE2B62;
+  --tint-mid: #F07AA6;
+  --tint-glow: rgba(190, 43, 98, 0.09);
 }
 
 .track[data-side='b'] {
-  --fill: #ebf4ff;
-  --line: #d5e6ff;
-  --tint-ink: #2455a4;
+  --fill: #EAF2FF;
+  --line: #CFE1FF;
+  --tint-ink: #1D4ED8;
+  --tint-mid: #60A5FA;
+  --tint-glow: rgba(37, 99, 235, 0.09);
 }
 
 .track__head {
   display: flex;
   align-items: baseline;
   gap: 12px;
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--line);
+  padding-bottom: 14px;
+  border-bottom: 1.5px solid var(--line);
 }
 
 .track__head b {
   font-family: var(--font-display);
   font-size: 2rem;
+  font-weight: 400;
   line-height: 1;
-}
-
-.track__head b {
   color: var(--tint-ink);
 }
 
 .track__head span {
   font-family: var(--font-display);
-  font-size: 1.1875rem;
+  font-size: 1.25rem;
+  color: var(--ink);
 }
 
 .track__list {
@@ -960,109 +986,97 @@
   margin: 22px 0 0;
   padding: 0;
   display: grid;
-  gap: 22px;
+  gap: 20px;
 }
 
-/* 条目前一枚小方点，颜色取本条线的色相。 */
 .track__list h4 {
   display: flex;
   align-items: baseline;
-  gap: 9px;
+  gap: 10px;
   margin: 0 0 6px;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 600;
+  color: var(--ink);
 }
 
 .track__list h4::before {
   content: '';
   width: 7px;
   height: 7px;
+  border-radius: 50%;
   flex: none;
   transform: translateY(-2px);
-  background: var(--tint-ink);
+  background: var(--tint-mid);
 }
 
 .track__list p {
-  padding-left: 16px;
+  padding-left: 17px;
   font-size: var(--t-small);
-  line-height: 1.8;
+  line-height: 1.78;
   color: var(--fg-dim);
 }
 
-/* 中轴 + 交点圆章。这一章独有的装置。 */
 .tracks__axis {
   position: relative;
   width: 1px;
-  background: repeating-linear-gradient(to bottom, var(--rule) 0 6px, transparent 6px 12px);
+  background: #DCE3F4;
 }
 
+/* 交点徽章：纯净瓷白圆角胶囊 + 柔和细边 + 清晰薰衣草深字，零蓝紫渐变 */
 .tracks__joint {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  padding: 8px 13px;
+  padding: 8px 16px;
+  border: 1px solid #DDD2FE;
   border-radius: var(--r-pill);
-  background: var(--highlight);
-  color: var(--ink);
+  background: linear-gradient(180deg, #ffffff 0%, #F5F1FF 100%);
+  color: #5B3FD1;
   font-size: var(--t-label);
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   white-space: nowrap;
-  /* 黄章上的投影染黄。墨影落在饱和黄面上会发脏 —— 见 index.css 令牌处那条规矩。 */
-  box-shadow: 0 1px 3px rgba(196, 160, 30, 0.3), 0 8px 20px rgba(196, 160, 30, 0.26);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 3px 10px rgba(91, 63, 209, 0.1),
+    0 10px 24px rgba(91, 63, 209, 0.08);
 }
 
 @media (max-width: 820px) {
   .tracks {
     grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
+    gap: 28px;
   }
 
   .tracks__axis {
     width: 100%;
     height: 1px;
-    background: repeating-linear-gradient(to right, var(--rule) 0 6px, transparent 6px 12px);
+    background: #DCE3F4;
   }
 }
 
-/* ---- 中段论点：整页唯一的中段大色面 ---- */
-
-/*
-  这一块的存在理由是节奏：整页中段全是柔彩卡，需要一处「一句话」把章切开。
-
-  上一版是整块饱和黄实底。**黄底本身不是问题，面积是** —— 1170×130 的饱和面
-  在一页近白纸上是全页最亮的一块，读者的眼睛先落在这儿，再回去找标题。
-  参照站的同类句子全走「墨字 + 一块黄压在关键词上」：黄还在，只压住五个字。
-
-  面改成奶油淡底，黄让给 .mark。投影整个撤掉 —— 淡底不需要浮起来。
-*/
+/* 中段核心论点：晨光暖金瓷釉大卡 */
 .thesis {
-  margin-top: clamp(34px, 5vh, 64px);
-  padding: clamp(24px, 3.2vw, 42px) clamp(24px, 3.6vw, 50px);
-  border: 1px solid #f0deaa;
+  margin-top: clamp(32px, 4.6vh, 56px);
+  padding: clamp(26px, 3.4vw, 44px) clamp(26px, 3.8vw, 52px);
+  border: 1px solid #F3DEA0;
   border-radius: var(--r-tint);
-  background: #fff4d6;
+  background: linear-gradient(145deg, #FFFDF7 12%, #FFF4D6 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 4px 12px rgba(217, 152, 24, 0.06),
+    0 18px 40px rgba(217, 152, 24, 0.1);
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2.7vw, 2.125rem);
+  font-size: clamp(1.375rem, 2.6vw, 2.0625rem);
   font-weight: 400;
-  line-height: 1.42;
+  line-height: 1.44;
 }
 
-/* ---- 章尾小标题 ---- */
-
-/*
-  章内小节头（「手上有什么」用的就是这个）。
-
-  原来是 margin-top 9vh + padding-top 4vh，实测标题上方净空 110px（手机）／
-  117px（桌面）—— 而它上面紧邻的是黄底论点面板，一块实底色面收住之后再留 110px
-  才起下一个小标题，那片空白读作「这一章是不是结束了」。
-  收到 5.5vh + 3vh（手机 80px、桌面 85px）：横线仍分得开两个小节，但不再断气。
-*/
 .svc-head {
-  margin-top: clamp(40px, 5.5vh, 72px);
-  padding-top: clamp(22px, 3vh, 34px);
+  margin-top: clamp(38px, 5.2vh, 66px);
+  padding-top: clamp(22px, 3vh, 32px);
   border-top: 1px solid var(--rule);
 }
 
@@ -1071,25 +1085,25 @@
   font-size: var(--t-h2);
   font-weight: 400;
   line-height: 1.3;
+  color: var(--ink);
 }
 
 .svc-head__b {
   max-width: 44em;
-  margin-top: 10px;
+  margin-top: 8px;
   color: var(--fg-dim);
 }
 
-/* ---- 技术栈：左标题 / 右词条的四行词表 ---- */
-
+/* 四族柔彩瓷釉技术栈词表 */
 .kit {
-  margin: clamp(22px, 3.4vh, 34px) 0 0;
+  margin: clamp(20px, 3vh, 30px) 0 0;
 }
 
 .kit__row {
   display: grid;
   grid-template-columns: clamp(96px, 11vw, 148px) minmax(0, 1fr);
   column-gap: clamp(16px, 2.4vw, 34px);
-  padding-block: clamp(14px, 2vh, 20px);
+  padding-block: clamp(14px, 1.8vh, 20px);
   border-top: 1px solid var(--rule);
 }
 
@@ -1101,6 +1115,7 @@
   font-size: var(--t-small);
   font-weight: 600;
   line-height: 1.9;
+  color: var(--tint-ink, var(--ink));
 }
 
 .kit dd {
@@ -1113,43 +1128,55 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .kit li {
-  padding: 4px 10px;
+  padding: 5px 13px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--fill);
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #ffffff 0%, var(--fill) 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 3px rgba(28, 43, 89, 0.03);
   font-family: var(--font-mono);
   font-size: var(--t-mini);
+  font-weight: 500;
   color: var(--tint-ink);
+  transition:
+    border-color 0.16s var(--ease),
+    transform 0.16s var(--ease);
 }
 
-/* 四行词表各走一族。这一片原来是四十多个同款灰方块，
-   是全页密度最高、信息量最低的一块 —— 按行分族之后，至少扫得出边界。 */
+.kit li:hover {
+  border-color: var(--tint-mid);
+  transform: translateY(-1px);
+}
+
 .kit__row:nth-child(1) {
-  --fill: #ebf4ff;
-  --line: #d5e6ff;
-  --tint-ink: #2455a4;
+  --fill: #EAF2FF;
+  --line: #CFE1FF;
+  --tint-ink: #1D4ED8;
+  --tint-mid: #60A5FA;
 }
 
 .kit__row:nth-child(2) {
-  --fill: #f0eafe;
-  --line: #dccefc;
-  --tint-ink: #6941b0;
+  --fill: #F1ECFF;
+  --line: #DDD2FE;
+  --tint-ink: #5B3FD1;
+  --tint-mid: #9C83F7;
 }
 
 .kit__row:nth-child(3) {
-  --fill: #e0f6ef;
-  --line: #b7ead9;
-  --tint-ink: #236952;
+  --fill: #E6F8F1;
+  --line: #BFEBD9;
+  --tint-ink: #147052;
+  --tint-mid: #4CC29B;
 }
 
 .kit__row:nth-child(4) {
-  --fill: #ffeae6;
-  --line: #ffd6ce;
-  --tint-ink: #b83654;
+  --fill: #FFEDF2;
+  --line: #FBCFE0;
+  --tint-ink: #C7366B;
+  --tint-mid: #F47BA4;
 }
 
 @media (max-width: 640px) {
@@ -1160,7 +1187,7 @@
 }
 
 /* ============================================================================
-   03 作品 —— 横推轨
+   03 作品 —— 光感柔彩横推画廊轨
    ========================================================================== */
 
 .rail-top {
@@ -1173,13 +1200,14 @@
 
 .rail-hint {
   font-size: var(--t-label);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--fg-faint);
 }
 
 .rail-hint b {
+  font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--fg);
+  color: var(--brand-deep);
 }
 
 .rail-hint__coarse {
@@ -1205,10 +1233,11 @@
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid var(--rule);
+  border: 1px solid #D4DDF2;
   background: var(--face);
-  box-shadow: var(--lit), var(--sh-card);
+  box-shadow: var(--lit), 0 2px 6px rgba(37, 99, 235, 0.08);
   font-family: var(--font-mono);
+  color: var(--brand-deep);
   transition:
     border-color 0.16s var(--ease),
     transform 0.14s var(--ease),
@@ -1216,54 +1245,37 @@
 }
 
 .rail-nav button:hover:not(:disabled) {
-  border-color: var(--fg);
+  border-color: var(--brand);
+  background: #fff;
 }
 
 .rail-nav button:active:not(:disabled) {
   transform: translateY(1px);
 }
 
-/* 到头就置灰。提示必须是真的——上一版两个箭头永远亮着，其中一个永远无效。 */
 .rail-nav button:disabled {
   opacity: 0.32;
   box-shadow: none;
   cursor: default;
 }
 
-/*
-  原生横向滚动，不用 gsap 把整章钉住做横推：钉住式横推在移动端与触控板上手感难控
-  （v8 就在这里留下过一屏死白）。
-
-  但「原生」只覆盖触摸、键盘与触控板横滑——**鼠标滚轮不会滚横向容器**。
-  上一版把滚动条也藏了，于是鼠标用户既没有可用输入也没有提示，这是实打实的 bug。
-  滚轮转横移、拖拽、箭头置灰、自绘进度条都在 sections/Work.tsx 里补上了。
-
-  scroll-snap 只留给触摸设备：滚轮驱动时逐帧改 scrollLeft，mandatory 吸附会跟它打架，
-  表现是一格一格地弹。
-*/
 .rail {
   display: flex;
   gap: 20px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  /* 出血到视口右缘。 */
   margin-right: calc(50% - 50vw);
-  padding-block: 4px 12px;
+  padding-block: 6px 18px;
   cursor: grab;
 }
 
-/*
-  轨尾留白。Chrome 在子元素溢出时会丢掉滚动容器的 padding-inline-end
-  （motion.ts 里记过同一个坑），所以用一个真实的占位元素，不用 padding。
-*/
 .rail-pad {
   flex: 0 0 var(--gutter);
 }
 
 .rail[data-grab] {
   cursor: grabbing;
-  /* 拖动中禁掉选中，否则拖过文字会框选一片蓝 */
   -webkit-user-select: none;
   user-select: none;
 }
@@ -1272,7 +1284,6 @@
   display: none;
 }
 
-/* 轨道可聚焦，焦点环要跟着它的圆角与出血走，不能是默认那个 4px 小圆角 */
 .rail:focus-visible {
   outline-offset: 6px;
   border-radius: var(--r-card);
@@ -1289,14 +1300,12 @@
   }
 }
 
-/* ---- 自绘进度条：把藏掉的滚动条还回来，可点可拖 ---- */
-
 .rail-bar {
   position: relative;
   height: 4px;
-  margin-top: 18px;
+  margin-top: 16px;
   border-radius: var(--r-pill);
-  background: #eceade;
+  background: rgba(37, 99, 235, 0.1);
   cursor: pointer;
   touch-action: none;
 }
@@ -1306,41 +1315,45 @@
   inset-block: 0;
   border-radius: var(--r-pill);
   background: var(--brand);
+  transition: background-color 0.16s var(--ease);
 }
 
-.rail-bar:hover i {
-  background: var(--brand-deep);
-}
-
+/* 作品卡：光感瓷釉卡（亮白顶光渐变 + 高光内边 + 同色系柔影） */
 .wcard {
   position: relative;
   overflow: hidden;
-  flex: 0 0 max(288px, 25%);
+  flex: 0 0 max(296px, 26%);
   display: flex;
   flex-direction: column;
-  padding: clamp(20px, 2vw, 26px);
+  padding: clamp(22px, 2.2vw, 28px);
   border: 1px solid var(--line);
   border-radius: var(--r-tint);
-  background: var(--fill);
+  background: linear-gradient(155deg, #ffffff 18%, var(--fill) 100%);
+  box-shadow:
+    var(--lit),
+    0 2px 6px rgba(28, 43, 89, 0.035),
+    0 14px 32px var(--tint-glow, rgba(37, 99, 235, 0.08));
   transition:
-    transform 0.2s var(--ease),
-    border-color 0.2s var(--ease);
+    transform 0.24s var(--ease),
+    border-color 0.22s var(--ease),
+    box-shadow 0.24s var(--ease);
 }
 
-/* 悬停抬 4px。轨道在拖动中时不抬，否则一路拖过去七张卡轮流跳。
-   抬起时加深同色系边，不加投影 —— 柔彩面上落墨影会发脏（DESIGN.md §5）。 */
 .rail:not([data-grab]) .wcard:hover {
   transform: translateY(-4px);
   border-color: var(--tint-mid);
+  box-shadow:
+    var(--lit),
+    0 8px 18px rgba(28, 43, 89, 0.05),
+    0 24px 46px var(--tint-glow, rgba(37, 99, 235, 0.14));
 }
 
 .wcard__top {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
 }
 
-/* 编号是版式的一部分，不是水印：巨号压在年份左边，状态胶囊推到最右。 */
 .wcard__no {
   font-family: var(--font-display);
   font-size: 2.125rem;
@@ -1350,30 +1363,36 @@
   color: var(--tint-mid);
 }
 
-.wcard__state {
-  margin-left: auto;
-}
-
 .wcard__year {
   font-family: var(--font-mono);
   font-size: var(--t-label);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--fg-faint);
 }
 
 .wcard__state {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 4px 10px;
   border: 1px solid var(--line);
   border-radius: var(--r-pill);
-  background: #fff;
+  background: rgba(255, 255, 255, 0.92);
   font-size: var(--t-mini);
   font-weight: 600;
 }
 
-/* 状态只染字，不染面。十张卡各有族色，再给状态一块绿/蓝/灰的实底，
-   同一张卡上就有两个互不相干的色相在打架。 */
+.wcard__state::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
 .wcard__state[data-s='live'] {
-  color: #1d7a4c;
+  color: var(--success);
 }
 
 .wcard__state[data-s='maintained'] {
@@ -1396,18 +1415,19 @@
   margin-top: 4px;
   font-family: var(--font-display);
   font-size: 1.1875rem;
+  color: var(--ink);
 }
 
 .wcard__blurb {
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: var(--t-small);
-  line-height: 1.8;
+  line-height: 1.78;
   color: var(--fg-dim);
 }
 
 .wcard__stack {
   list-style: none;
-  margin: 16px 0 0;
+  margin: 16px 0 20px;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
@@ -1415,10 +1435,10 @@
 }
 
 .wcard__stack li {
-  padding: 4px 9px;
+  padding: 4px 11px;
   border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #fff;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.92);
   font-family: var(--font-mono);
   font-size: var(--t-mini);
   color: var(--fg-dim);
@@ -1430,7 +1450,8 @@
   justify-content: space-between;
   gap: 12px;
   margin-top: auto;
-  padding-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
 .wcard__nums {
@@ -1443,6 +1464,7 @@
 .wcard__nums b {
   font-family: var(--font-display);
   font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
   color: var(--tint-ink);
 }
 
@@ -1459,11 +1481,12 @@
 
 .wcard__links a:hover {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 900px) {
   .wcard {
-    flex-basis: max(258px, 80%);
+    flex-basis: max(264px, 82%);
   }
 
   .rail-nav {
@@ -1471,21 +1494,20 @@
   }
 }
 
-/* ---- 章尾：导航站入口 ---- */
+/* ---- 章尾：导航站入口（晴空水蓝瓷釉条） ---- */
 
-/* 做得「轻」：虚线框 + 纸面，不是又一张实心卡 —— 它是一条出口，
-   不该和上面十张作品卡抢重量。 */
 .hub {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px 28px;
-  margin-top: clamp(28px, 4vh, 44px);
-  padding: clamp(18px, 2.2vw, 26px) clamp(20px, 2.6vw, 30px);
-  border: 1px solid #b4e9f2;
+  margin-top: clamp(26px, 3.6vh, 42px);
+  padding: clamp(20px, 2.4vw, 28px) clamp(22px, 2.6vw, 32px);
+  border: 1px solid #BCE7F2;
   border-radius: var(--r-tint);
-  background: #dff6f9;
+  background: linear-gradient(145deg, #FAFEFF 10%, #E5F7FB 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 28px rgba(15, 106, 130, 0.08);
 }
 
 .hub__t {
@@ -1496,8 +1518,9 @@
 
 .hub__t b {
   font-family: var(--font-display);
-  font-size: 1.1875rem;
+  font-size: 1.25rem;
   font-weight: 400;
+  color: #0F6A82;
 }
 
 .hub__t span {
@@ -1508,13 +1531,9 @@
 .hub .btn {
   padding: 12px 22px;
   font-family: var(--font-mono);
-  font-size: var(--t-small);
+  font-size: var(--t-label);
 }
 
-/*
-  窄屏换行之后那枚按钮只占 60% 靠左，右边空 124px。卡是全宽的，
-  里面唯一的按钮却缩在左下角 —— 拉成整行，和上面的标题、说明左右对齐。
-*/
 @media (max-width: 560px) {
   .hub .btn {
     flex: 1 1 100%;
@@ -1523,58 +1542,59 @@
 }
 
 /* ============================================================================
-   05 写作
+   05 写作 —— 彩色渐变量表 + 轻盈文章目录
    ========================================================================== */
 
 .notes {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: clamp(30px, 4.5vw, 72px);
 }
 
 .notes__nums {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(18px, 3vw, 40px);
-  padding-bottom: 24px;
+  gap: clamp(22px, 3.2vw, 44px);
+  padding-bottom: 22px;
   border-bottom: 1px solid var(--rule);
 }
 
 .notes__nums b {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+  font-size: clamp(2.25rem, 3.5vw, 3.125rem);
+  font-variant-numeric: tabular-nums;
   line-height: 1.05;
   letter-spacing: -0.01em;
 }
 
 .notes__nums span:nth-child(1) b {
-  color: #2455a4;
+  color: var(--brand);
 }
 
 .notes__nums span:nth-child(2) b {
-  color: #b83654;
+  color: var(--pop);
 }
 
 .notes__nums span:nth-child(3) b {
-  color: #a82262;
+  color: var(--indigo);
 }
 
 .notes__nums s {
   display: block;
   text-decoration: none;
-  margin-top: 2px;
-  font-size: var(--t-small);
+  margin-top: 4px;
+  font-size: var(--t-label);
   color: var(--fg-dim);
 }
 
-/* 标签量表：这一章独有的形状 */
+/* 宝石光泽渐变量表条：清透饱和、层次细腻，告别灰浊 */
 .bars {
   list-style: none;
   margin: 22px 0 0;
   padding: 0;
   display: grid;
-  gap: 9px;
+  gap: 12px;
 }
 
 .bars li {
@@ -1586,12 +1606,15 @@
 
 .bars__name {
   font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .bars__track {
   height: 9px;
   border-radius: var(--r-pill);
-  background: #f1f0e9;
+  background: rgba(28, 43, 89, 0.065);
+  box-shadow: inset 0 1px 2px rgba(28, 43, 89, 0.05);
   overflow: hidden;
 }
 
@@ -1599,13 +1622,29 @@
   display: block;
   height: 100%;
   border-radius: var(--r-pill);
-  background: var(--tint-mid);
+  background: linear-gradient(90deg, var(--tint-mid, var(--brand-tint)), var(--tint-ink, var(--brand)));
 }
 
+.bars__track i[data-t='blue'] {
+  background: linear-gradient(90deg, #60A5FA 0%, #2563EB 100%);
+}
+
+.bars__track i[data-t='yellow'] {
+  background: linear-gradient(90deg, #C084FC 0%, #7C3AED 100%);
+}
+
+.bars__track i[data-t='coral'] {
+  background: linear-gradient(90deg, #F47BA4 0%, #D9386A 100%);
+}
+
+.bars__track i[data-t='teal'] {
+  background: linear-gradient(90deg, #45D1A0 0%, #16825B 100%);
+}
 
 .bars__n {
   font-family: var(--font-mono);
   font-size: var(--t-label);
+  font-variant-numeric: tabular-nums;
   text-align: right;
   color: var(--fg-faint);
 }
@@ -1615,25 +1654,28 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  padding-bottom: 10px;
-  border-bottom: 2px solid var(--rule);
+  padding-bottom: 12px;
+  border-bottom: 2px solid #D4DDF2;
 }
 
 .notes__hd a {
   font-family: var(--font-mono);
-  font-size: var(--t-small);
+  font-size: var(--t-label);
   font-weight: 600;
-  color: var(--brand-deep);
+  color: var(--brand);
   transition: color 0.14s var(--ease);
 }
 
 .notes__hd a:hover {
-  color: var(--fg);
+  color: var(--indigo);
 }
 
 .notes__label {
-  font-size: var(--t-label);
+  font-family: var(--font-mono);
+  font-size: var(--t-mini);
+  font-weight: 600;
   letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--fg-faint);
 }
 
@@ -1653,36 +1695,19 @@
   grid-template-columns: 6.5em minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 14px;
-  padding: 15px 10px;
-  /*
-    负 margin 抵消左右内边距：正文仍从 0 开始，和上面「最近六篇」那行对齐，
-    而 hover 块比正文宽出 10px，圆角才有地方长。反过来做（只加 padding）
-    会把整列文字往右推 10px，跟上面那行错开。
-  */
-  margin-inline: -10px;
-  /* 圆角写在基础态：平时没有背景所以看不见，hover 与键盘焦点时才显形。
-     写在 :hover 里的话焦点环还是方的。 */
-  border-radius: var(--r-sm);
-  transition: background-color 0.15s var(--ease);
+  padding: 15px 12px;
+  margin-inline: -12px;
+  border-radius: var(--r-md);
+  transition:
+    background-color 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
 }
 
-/*
-  选中态。原来是 #fbfaf5 直角块 —— 那是个暖近白，压在这一章冷调的淡紫白地面
-  （#f6f5fc）上，两者亮度几乎相同、只差色相，读起来像「渲染没刷干净」而不是
-  「选中」。换成这一章自己的族色淡底：写作章 tint 是 peach，--fill 为 #ffeae6，
-  彩度 (255-230)/255 = 0.098 仍在「淡底」档内，铺一行不占饱和配额。
-  这里写死而不用 var(--fill)：data-t 只挂在章头的编号与 kicker 上，
-  章节 section 本身只有 data-tone，这个作用域里取不到族色变量。
-*/
 .posts a:hover {
-  background: #ffeae6;
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.07);
 }
 
-/*
-  选中块带圆角，而分隔线画在 li 上、正好贴着块的上下边 —— 四个圆角会被两条直线
-  切断，读作「圆角没画完」。hover 时把这一条和上一条的线让开，圆角才完整。
-  :has() 不支持的旧浏览器会整条忽略，退回「线还在」的样子，不会坏。
-*/
 .posts li:has(a:hover),
 .posts li:has(+ li a:hover) {
   border-bottom-color: transparent;
@@ -1691,18 +1716,21 @@
 .posts__date {
   font-family: var(--font-mono);
   font-size: var(--t-label);
+  font-variant-numeric: tabular-nums;
   color: var(--fg-faint);
 }
 
 .posts__t {
   font-size: 0.9375rem;
-  line-height: 1.6;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--ink);
 }
 
 .posts a i {
   font-family: var(--font-mono);
   font-style: normal;
-  color: var(--fg-faint);
+  color: var(--brand-tint);
   transition:
     transform 0.16s var(--ease),
     color 0.16s var(--ease);
@@ -1710,12 +1738,7 @@
 
 .posts a:hover i {
   transform: translate(3px, -3px);
-  /* 族色而不是全站蓝：蓝箭头落在粉底上是两个色系打架 */
-  color: #b83654;
-}
-
-.posts__date {
-  font-variant-numeric: tabular-nums;
+  color: var(--brand);
 }
 
 @media (max-width: 900px) {
@@ -1733,45 +1756,40 @@
 }
 
 /* ============================================================================
-   06 联系
+   06 联系 —— 澄澈天蓝→鸢尾薰衣草光感瓷釉卡（零杂色、通透高雅）
    ========================================================================== */
 
-/* 收口做成一整块淡紫面，墨字。
-   上一版是整块饱和蓝 + 白字。它自己没问题，问题在**全页只有它和中段那块黄
-   是有颜色的面** —— 中间五章一路近白，到这儿突然砸下一整块饱和蓝，
-   读起来是两块广告牌夹着一叠白纸，不是一个连贯的版面。
-   柔彩铺开之后，收口反而该收力：同一族淡底 + 墨字 + 白药丸，
-   靠巨号水印和那行 42px 的邮箱立分量，不靠饱和度。
-   顺带解掉 DESIGN.md §5 那条「墨影只准落在纸面上」的约束 —— 这面本来就是纸。 */
 .contact {
   position: relative;
   overflow: hidden;
   display: grid;
-  /* 二维码那一列按内容宽度，不参与伸缩 —— 压窄会影响可扫性 */
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: start;
-  gap: clamp(24px, 4vw, 56px);
-  padding: clamp(28px, 4vw, 60px);
-  border: 1px solid #dccefc;
-  border-radius: var(--r-tint);
-  background: #f0eafe;
-  color: var(--fg);
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(32px, 4.2vw, 60px);
+  border: 1px solid #D5DDF8;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(58% 68% at 10% 10%, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0) 65%),
+    linear-gradient(145deg, #F4F8FF 0%, #EFF0FF 52%, #F3ECFF 100%);
+  color: var(--ink);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 4px 14px rgba(91, 71, 224, 0.06),
+    0 22px 54px rgba(91, 71, 224, 0.1);
 }
 
-/* 巨号 @88lin —— 它是**水印**，不是一个单独展示的元素。 */
-/* 放左下，不放右下 —— 右下被那张白色二维码卡占着，压在它后面等于被切掉三个字母。 */
 .contact__ghost {
   position: absolute;
   z-index: 0;
-  left: clamp(20px, 3vw, 44px);
-  bottom: 2px;
-  /* 与 .mailto 同族同字重，读起来是同一个声音把 handle 又说了一遍 */
+  left: clamp(24px, 3vw, 48px);
+  bottom: 4px;
   font-family: var(--font-mono);
-  font-size: clamp(3rem, 7.4vw, 6.75rem);
+  font-size: clamp(3rem, 7vw, 6.5rem);
   font-weight: 600;
   line-height: 0.9;
-  letter-spacing: -0.03em;
-  color: #e3d8fb;
+  letter-spacing: -0.04em;
+  color: rgba(91, 71, 224, 0.08);
   pointer-events: none;
   user-select: none;
 }
@@ -1780,15 +1798,13 @@
   position: relative;
   z-index: 1;
   display: grid;
-  gap: clamp(16px, 2.4vh, 26px);
+  gap: clamp(18px, 2.4vh, 26px);
   justify-items: start;
   min-width: 0;
 }
 
-/* ---- 微信二维码 ---- */
+/* ---- 微信二维码：纯净悬浮瓷白卡 + 柔和鸢尾影 ---- */
 
-/* 白纸托底 + 一圈 padding，那圈白就是码的静区。
-   写死 width/height 是为了加载完成那一刻不把蓝块顶开。 */
 .qr {
   position: relative;
   z-index: 1;
@@ -1796,24 +1812,24 @@
   display: grid;
   justify-items: center;
   gap: 10px;
-  padding: 14px 14px 16px;
-  border: 1px solid #dccefc;
-  /* 柔彩卡一律 20px（见 DESIGN.md 第五基准）。这张白卡压在淡紫面上，
-     12px 在 340px 宽的面上读作「方」，跟旁边那排胶囊也对不齐。 */
+  padding: 16px 16px 18px;
+  border: 1px solid #DDD5F8;
   border-radius: var(--r-tint);
-  background: #fff;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(91, 71, 224, 0.05);
 }
 
 .qr img {
   display: block;
   width: 168px;
   height: 168px;
+  border-radius: 4px;
 }
 
 .qr figcaption {
   display: grid;
   justify-items: center;
-  gap: 1px;
+  gap: 2px;
   text-align: center;
   color: var(--fg-dim);
 }
@@ -1832,37 +1848,16 @@
 @media (max-width: 760px) {
   .contact {
     grid-template-columns: minmax(0, 1fr);
-    /*
-      底部腾出巨号 @88lin 的高度。单列下它被二维码卡压掉 37%（实测重叠 142×17），
-      露半截字读作渲染坏了 —— 但正确的修法是给它留位置，不是把它删掉：
-      它是这一章唯一的视觉锚（DESIGN.md 第 2 节「大色面需要视觉锚，否则一角是死面」），
-      删了这一章就没有收束。
-      手机段字号见下面 .contact__ghost 那条（18vw），行高 0.9，再留 12px 呼吸。
-    */
-    padding-bottom: calc(clamp(28px, 4vw, 60px) + 18vw * 0.9 + 12px);
+    padding-bottom: calc(clamp(32px, 4.2vw, 60px) + 16vw * 0.9 + 12px);
   }
 
-  /*
-    水印居中并放大。原来 left: 20px 左对齐，实测距左 21 距右 179 ——
-    这一列其他东西（邮箱行、六个胶囊条、二维码卡）全是整行的，
-    底下突然一个 150px 的字缩在左边，节奏就断了。
-
-    18vw 而不是更大：容器是 overflow: hidden，字一溢出就被裁成半个，
-    比小一点难看得多。18vw 在 320 / 390 / 760 三档实测都在内容区里。
-    顺带把字号从 48px 提到 70px（@390），这才接近桌面那版「巨号」的重量。
-  */
   .contact__ghost {
     left: 0;
     right: 0;
     text-align: center;
-    font-size: 18vw;
+    font-size: 16vw;
   }
 
-  /*
-    二维码卡拉到整行。它原来按内容宽度只有 198px，而上面六个渠道条是 292px 全宽 ——
-    一列全宽的胶囊条下面挂个 2/3 宽的卡靠左、右边空 95px，整章读作没对齐。
-    撑满后二维码图仍按 .qr 自己的 justify-items: center 居中，可扫性不受影响。
-  */
   .qr {
     justify-self: stretch;
   }
@@ -1871,12 +1866,14 @@
 .contact__k {
   position: relative;
   z-index: 1;
-  font-size: var(--t-label);
-  letter-spacing: 0.14em;
-  color: #6941b0;
+  font-family: var(--font-mono);
+  font-size: var(--t-mini);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--indigo);
 }
 
-/* 邮箱是这一页真正的出口，排成整章最大的一行。 */
 .mailto {
   position: relative;
   z-index: 1;
@@ -1884,21 +1881,26 @@
   align-items: center;
   gap: 16px;
   font-family: var(--font-mono);
-  font-size: clamp(1.125rem, 4vw, 2.625rem);
+  font-size: clamp(1.125rem, 3.6vw, 2.5rem);
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   word-break: break-all;
   color: var(--ink);
-  transition: color 0.16s var(--ease);
+  transition: color 0.18s var(--ease);
 }
 
 .mailto:hover {
-  color: #6941b0;
+  color: var(--brand);
 }
 
 .mailto i {
   font-style: normal;
-  color: #6941b0;
+  color: var(--brand);
+  transition: transform 0.18s var(--ease);
+}
+
+.mailto:hover i {
+  transform: translateX(5px);
 }
 
 .chans {
@@ -1916,24 +1918,30 @@
   display: inline-flex;
   align-items: baseline;
   gap: 9px;
-  padding: 12px 18px;
+  padding: 11px 18px;
   border-radius: var(--r-pill);
-  background: #fff;
-  border: 1px solid #dccefc;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.98);
+  box-shadow: 0 2px 8px rgba(91, 71, 224, 0.07);
   color: var(--ink);
   font-size: var(--t-small);
   transition:
-    border-color 0.16s var(--ease),
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease),
+    box-shadow 0.18s var(--ease),
     transform 0.14s var(--ease);
 }
 
 .chans a:hover {
-  border-color: #ab8ae0;
+  background: #ffffff;
+  border-color: var(--brand-tint);
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.13);
   transform: translateY(-2px);
 }
 
 .chans b {
   font-weight: 600;
+  color: var(--ink);
 }
 
 .chans span {
@@ -1943,10 +1951,9 @@
 .chans i {
   font-family: var(--font-mono);
   font-style: normal;
-  color: #ab8ae0;
+  color: var(--brand);
 }
 
-/* 窄屏拉成整行：自然换行的结果是六个宽度各异的块堆一列，右缘参差不齐。 */
 @media (max-width: 560px) {
   .chans {
     display: grid;
@@ -1956,15 +1963,9 @@
   }
 
   .chans a {
-    /* 网格项是 li 不是 a，宽度要显式给到 a 身上 */
     width: 100%;
     justify-content: space-between;
     padding: 13px 18px;
-    /*
-      圆角不跟着改。这里原来降到 --r-md（12px），于是同一组按钮在桌面是胶囊、
-      在手机变方角 —— 「拉成整行」是宽度的事，跟形状没关系，全宽的胶囊照样是胶囊。
-      站内可点的东西一律 --r-pill，这一条是唯一的例外，是漏网不是决定。
-    */
   }
 
   .chans span {
@@ -1972,46 +1973,95 @@
   }
 }
 
-/* ---- 页脚 ---- */
+/* ---- 页脚：精致画册落款 + 瓷釉更新时间胶囊 ---- */
 
-/* 页脚排成两栏：左边署名与立场，右边等宽的源码链接与核实日期。 */
 .foot {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  align-items: start;
+  align-items: center;
   column-gap: clamp(24px, 4vw, 64px);
-  row-gap: 14px;
-  margin-top: clamp(56px, 9vh, 104px);
-  padding-top: clamp(24px, 4vh, 38px);
-  border-top: 1px solid var(--rule);
+  row-gap: 10px;
+  margin-top: clamp(48px, 7vh, 80px);
+  padding-top: clamp(26px, 3.8vh, 38px);
   font-size: var(--t-small);
   color: var(--fg-faint);
 }
 
+/* 渐变流光细分割线，取代生硬的灰横线 */
+.foot::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.04) 0%, #CFE1FF 50%, rgba(37, 99, 235, 0.04) 100%);
+}
+
 .foot > p:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-weight: 600;
-  color: var(--fg-dim);
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.foot > p:first-child::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--brand);
 }
 
 .foot__note {
   grid-column: 1;
   max-width: 46em;
-  margin-top: 8px;
+  margin-top: 2px;
+  font-size: var(--t-label);
+  line-height: 1.75;
+  color: var(--fg-faint);
 }
 
 .foot__meta {
   grid-column: 2;
   grid-row: 1 / span 2;
-  display: grid;
-  justify-items: end;
-  gap: 8px;
-  font-size: var(--t-label);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: var(--t-mini);
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
+.foot__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid #D8E2F8;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #ffffff 0%, #F4F7FF 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 8px rgba(37, 99, 235, 0.06);
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+
+.foot__meta span::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px rgba(22, 130, 91, 0.14);
+}
+
 .foot__meta a {
-  color: var(--brand-deep);
+  color: var(--brand);
   font-weight: 600;
 }
 
@@ -2027,17 +2077,14 @@
   .foot__meta {
     grid-column: 1;
     grid-row: auto;
-    justify-items: start;
-    margin-top: 6px;
+    justify-content: flex-start;
+    margin-top: 8px;
     text-align: left;
   }
 }
 
 /* ============================================================================
    触摸设备：命中区与手势
-   ----------------------------------------------------------------------------
-   同 index.css 末尾那一块，视觉尺寸不动，只补命中区：padding 撑到 44px、
-   等量负 margin 把版面推回原位。
    ========================================================================== */
 
 @media (pointer: coarse) {
@@ -2052,16 +2099,16 @@
     margin-block: -11px;
   }
 
+  .cooperation .prov summary {
+    padding-block: 14px;
+    margin-block: 0;
+  }
+
   .mailto {
     padding-block: 6px;
     margin-block: -6px;
   }
 
-  /*
-    进度条在触摸上是纯读数，不是控件：横推本来就能直接用手指拖轨，
-    而它只有 4px 高、又带着 touch-action: none —— 手指正好落在这条上时
-    连整页竖滚都被它吃掉。交出指针事件，竖滚就不会再被 4px 拦住。
-  */
   .rail-bar {
     pointer-events: none;
   }
